@@ -10,7 +10,7 @@
     </structure>
   </declaration>
   <net active="true" id="SEGMENTS" type="P/T net">
-    <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="225">
+    <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="180">
       <type>
         <text>dot</text>
         <structure>
@@ -18,7 +18,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="345">
+    <place displayName="true" id="N_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="300">
       <type>
         <text>dot</text>
         <structure>
@@ -26,42 +26,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="N_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="450" positionY="345">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-      <hlinitialMarking>
-        <text>1'dot</text>
-        <structure>
-          <add>
-            <subterm>
-              <numberof>
-                <subterm>
-                  <numberconstant value="1">
-                    <positive/>
-                  </numberconstant>
-                </subterm>
-                <subterm>
-                  <useroperator declaration="dot"/>
-                </subterm>
-              </numberof>
-            </subterm>
-          </add>
-        </structure>
-      </hlinitialMarking>
-    </place>
-    <place displayName="true" id="N_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="345">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-    </place>
-    <place displayName="true" id="N_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="N_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="795" positionY="345">
+    <place displayName="true" id="N_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="N_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="450" positionY="300">
       <type>
         <text>dot</text>
         <structure>
@@ -88,7 +53,7 @@
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="S_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="705">
+    <place displayName="true" id="N_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="300">
       <type>
         <text>dot</text>
         <structure>
@@ -96,15 +61,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_INPUT" initialMarking="0" invariant="&lt; inf" name="S_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="825">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-    </place>
-    <place displayName="true" id="S_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="S_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="795" positionY="705">
+    <place displayName="true" id="N_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="N_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="795" positionY="300">
       <type>
         <text>dot</text>
         <structure>
@@ -131,7 +88,7 @@
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="S_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="825">
+    <place displayName="true" id="S_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="765">
       <type>
         <text>dot</text>
         <structure>
@@ -139,34 +96,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="S_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="465" positionY="825">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-      <hlinitialMarking>
-        <text>1'dot</text>
-        <structure>
-          <add>
-            <subterm>
-              <numberof>
-                <subterm>
-                  <numberconstant value="1">
-                    <positive/>
-                  </numberconstant>
-                </subterm>
-                <subterm>
-                  <useroperator declaration="dot"/>
-                </subterm>
-              </numberof>
-            </subterm>
-          </add>
-        </structure>
-      </hlinitialMarking>
-    </place>
-    <place displayName="true" id="W_INPUT" initialMarking="0" invariant="&lt; inf" name="W_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="240" positionY="585">
+    <place displayName="true" id="S_INPUT" initialMarking="0" invariant="&lt; inf" name="S_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="705" positionY="885">
       <type>
         <text>dot</text>
         <structure>
@@ -174,23 +104,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="390" positionY="585">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-    </place>
-    <place displayName="true" id="W_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="390" positionY="495">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-    </place>
-    <place displayName="true" id="W_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="W_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="390" positionY="420">
+    <place displayName="true" id="S_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="S_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="795" positionY="765">
       <type>
         <text>dot</text>
         <structure>
@@ -217,7 +131,15 @@
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="W_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="W_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="390" positionY="660">
+    <place displayName="true" id="S_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="885">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="S_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="S_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="465" positionY="885">
       <type>
         <text>dot</text>
         <structure>
@@ -244,7 +166,7 @@
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="E_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="870" positionY="495">
+    <place displayName="true" id="W_INPUT" initialMarking="0" invariant="&lt; inf" name="W_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="180" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -252,7 +174,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_INPUT" initialMarking="0" invariant="&lt; inf" name="E_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="1020" positionY="495">
+    <place displayName="true" id="W_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -260,7 +182,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="870" positionY="585">
+    <place displayName="true" id="W_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="495">
       <type>
         <text>dot</text>
         <structure>
@@ -268,34 +190,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="E_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="870" positionY="645">
-      <type>
-        <text>dot</text>
-        <structure>
-          <usersort declaration="dot"/>
-        </structure>
-      </type>
-      <hlinitialMarking>
-        <text>1'dot</text>
-        <structure>
-          <add>
-            <subterm>
-              <numberof>
-                <subterm>
-                  <numberconstant value="1">
-                    <positive/>
-                  </numberconstant>
-                </subterm>
-                <subterm>
-                  <useroperator declaration="dot"/>
-                </subterm>
-              </numberof>
-            </subterm>
-          </add>
-        </structure>
-      </hlinitialMarking>
-    </place>
-    <place displayName="true" id="E_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="E_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="870" positionY="420">
+    <place displayName="true" id="W_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="W_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="420">
       <type>
         <text>dot</text>
         <structure>
@@ -322,26 +217,131 @@
         </structure>
       </hlinitialMarking>
     </place>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ARRIVE" infiniteServer="false" name="N_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="165" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTRY" infiniteServer="false" name="N_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_LEAVEENTRY" infiniteServer="false" name="N_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_EXIT" infiniteServer="false" name="N_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTEREXIT" infiniteServer="false" name="N_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_LEAVEENTRY" infiniteServer="false" name="S_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="645" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTRY" infiniteServer="false" name="S_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="765" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ARRIVE" infiniteServer="false" name="S_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="885" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTEREXIT" infiniteServer="false" name="S_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="765" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_EXIT" infiniteServer="false" name="S_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="885" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_ARRIVE" infiniteServer="false" name="W_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="165" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_LEAVEENTRY" infiniteServer="false" name="W_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="480" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTRY" infiniteServer="false" name="W_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="315" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_EXIT" infiniteServer="false" name="W_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="300" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTEREXIT" infiniteServer="false" name="W_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="480" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_LEAVEENTRY" infiniteServer="false" name="E_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="795" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ARRIVE" infiniteServer="false" name="E_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1110" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTEREXIT" infiniteServer="false" name="E_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="795" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_EXIT" infiniteServer="false" name="E_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="975" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTRY" infiniteServer="false" name="E_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="945" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <place displayName="true" id="W_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="W_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="660">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="E_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="1005" positionY="495">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_INPUT" initialMarking="0" invariant="&lt; inf" name="E_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="1155" positionY="495">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="1005" positionY="585">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="E_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="1005" positionY="645">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="E_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="E_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="1005" positionY="420">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ARRIVE" infiniteServer="false" name="N_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTRY" infiniteServer="false" name="N_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="240" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_LEAVEENTRY" infiniteServer="false" name="N_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="360" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_EXIT" infiniteServer="false" name="N_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="240" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTEREXIT" infiniteServer="false" name="N_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="360" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_LEAVEENTRY" infiniteServer="false" name="S_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="705" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTRY" infiniteServer="false" name="S_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="825" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ARRIVE" infiniteServer="false" name="S_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="705" positionY="945" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTEREXIT" infiniteServer="false" name="S_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="825" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_EXIT" infiniteServer="false" name="S_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="585" positionY="945" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_ARRIVE" infiniteServer="false" name="W_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="105" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_LEAVEENTRY" infiniteServer="false" name="W_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="420" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTRY" infiniteServer="false" name="W_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="255" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_EXIT" infiniteServer="false" name="W_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="240" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTEREXIT" infiniteServer="false" name="W_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="420" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_LEAVEENTRY" infiniteServer="false" name="E_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="930" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ARRIVE" infiniteServer="false" name="E_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1245" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTEREXIT" infiniteServer="false" name="E_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="930" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_EXIT" infiniteServer="false" name="E_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1110" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTRY" infiniteServer="false" name="E_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1080" positionY="495" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <arc id="A0" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ARRIVE" target="N_INPUT" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
@@ -358,8 +358,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="195"/>
-      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="225"/>
+      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="150"/>
+      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="180"/>
     </arc>
     <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_INPUT" target="N_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -377,8 +377,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="255"/>
-      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="210"/>
+      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="240"/>
     </arc>
     <arc id="A2" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ENTRY" target="N_ENTRYSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -396,8 +396,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="315"/>
-      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="270"/>
+      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="300"/>
     </arc>
     <arc id="A3" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_ENTRYSEGMENT" target="N_LEAVEENTRY" type="timed" weight="1">
       <hlinscription>
@@ -415,8 +415,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="375"/>
-      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="405"/>
+      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="330"/>
+      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="360"/>
     </arc>
     <arc id="A4" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_ENTRYCHECK" target="N_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -434,8 +434,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="479" yCoord="354"/>
-      <arcpath arcPointType="false" id="1" xCoord="595" yCoord="301"/>
+      <arcpath arcPointType="false" id="0" xCoord="479" yCoord="309"/>
+      <arcpath arcPointType="false" id="1" xCoord="595" yCoord="256"/>
     </arc>
     <arc id="A5" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_LEAVEENTRY" target="N_ENTRYCHECK" type="normal" weight="1">
       <hlinscription>
@@ -453,8 +453,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="595" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="479" yCoord="366"/>
+      <arcpath arcPointType="false" id="0" xCoord="595" yCoord="376"/>
+      <arcpath arcPointType="false" id="1" xCoord="479" yCoord="321"/>
     </arc>
     <arc id="A7" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_EXIT" target="N_EXITCHECK" type="normal" weight="1">
       <hlinscription>
@@ -472,8 +472,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="725" yCoord="300"/>
-      <arcpath arcPointType="false" id="1" xCoord="798" yCoord="351"/>
+      <arcpath arcPointType="false" id="0" xCoord="725" yCoord="255"/>
+      <arcpath arcPointType="false" id="1" xCoord="798" yCoord="306"/>
     </arc>
     <arc id="A8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_EXITCHECK" target="N_ENTEREXIT" type="timed" weight="1">
       <hlinscription>
@@ -491,8 +491,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="798" yCoord="369"/>
-      <arcpath arcPointType="false" id="1" xCoord="725" yCoord="420"/>
+      <arcpath arcPointType="false" id="0" xCoord="798" yCoord="324"/>
+      <arcpath arcPointType="false" id="1" xCoord="725" yCoord="375"/>
     </arc>
     <arc id="A9" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ENTEREXIT" target="N_EXITSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -510,8 +510,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="405"/>
-      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="375"/>
+      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="360"/>
+      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="330"/>
     </arc>
     <arc id="A10" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_EXITSEGMENT" target="N_EXIT" type="timed" weight="1">
       <hlinscription>
@@ -529,10 +529,29 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="345"/>
-      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="315"/>
+      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="300"/>
+      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="270"/>
     </arc>
     <arc id="A11" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ARRIVE" target="S_INPUT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="945"/>
+      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="915"/>
+    </arc>
+    <arc id="A12" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_INPUT" target="S_ENTRY" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -551,7 +570,7 @@
       <arcpath arcPointType="false" id="0" xCoord="720" yCoord="885"/>
       <arcpath arcPointType="false" id="1" xCoord="720" yCoord="855"/>
     </arc>
-    <arc id="A12" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_INPUT" target="S_ENTRY" type="timed" weight="1">
+    <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTRY" target="S_ENTRYSEGMENT" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -570,7 +589,7 @@
       <arcpath arcPointType="false" id="0" xCoord="720" yCoord="825"/>
       <arcpath arcPointType="false" id="1" xCoord="720" yCoord="795"/>
     </arc>
-    <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTRY" target="S_ENTRYSEGMENT" type="normal" weight="1">
+    <arc id="A14" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_ENTRYSEGMENT" target="S_LEAVEENTRY" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -589,45 +608,7 @@
       <arcpath arcPointType="false" id="0" xCoord="720" yCoord="765"/>
       <arcpath arcPointType="false" id="1" xCoord="720" yCoord="735"/>
     </arc>
-    <arc id="A14" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_ENTRYSEGMENT" target="S_LEAVEENTRY" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="720" yCoord="705"/>
-      <arcpath arcPointType="false" id="1" xCoord="720" yCoord="675"/>
-    </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTEREXIT" target="S_EXITSEGMENT" type="normal" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="795"/>
-      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="825"/>
-    </arc>
-    <arc id="A18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITSEGMENT" target="S_EXIT" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -646,6 +627,25 @@
       <arcpath arcPointType="false" id="0" xCoord="600" yCoord="855"/>
       <arcpath arcPointType="false" id="1" xCoord="600" yCoord="885"/>
     </arc>
+    <arc id="A18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITSEGMENT" target="S_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="600" yCoord="915"/>
+      <arcpath arcPointType="false" id="1" xCoord="600" yCoord="945"/>
+    </arc>
     <arc id="A19" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTEREXIT" target="S_EXITCHECK" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
@@ -662,8 +662,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="595" yCoord="781"/>
-      <arcpath arcPointType="false" id="1" xCoord="493" yCoord="833"/>
+      <arcpath arcPointType="false" id="0" xCoord="595" yCoord="841"/>
+      <arcpath arcPointType="false" id="1" xCoord="493" yCoord="893"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITCHECK" target="S_EXIT" type="timed" weight="1">
       <hlinscription>
@@ -681,8 +681,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="493" yCoord="847"/>
-      <arcpath arcPointType="false" id="1" xCoord="595" yCoord="901"/>
+      <arcpath arcPointType="false" id="0" xCoord="493" yCoord="907"/>
+      <arcpath arcPointType="false" id="1" xCoord="595" yCoord="961"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_LEAVEENTRY" target="S_ENTRYCHECK" type="normal" weight="1">
       <hlinscription>
@@ -700,8 +700,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="725" yCoord="660"/>
-      <arcpath arcPointType="false" id="1" xCoord="798" yCoord="711"/>
+      <arcpath arcPointType="false" id="0" xCoord="725" yCoord="720"/>
+      <arcpath arcPointType="false" id="1" xCoord="798" yCoord="771"/>
     </arc>
     <arc id="A22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_ENTRYCHECK" target="S_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -719,8 +719,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="798" yCoord="729"/>
-      <arcpath arcPointType="false" id="1" xCoord="725" yCoord="780"/>
+      <arcpath arcPointType="false" id="0" xCoord="798" yCoord="789"/>
+      <arcpath arcPointType="false" id="1" xCoord="725" yCoord="840"/>
     </arc>
     <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ARRIVE" target="W_INPUT" type="normal" weight="1">
       <hlinscription>
@@ -738,8 +738,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="185" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="125" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="180" yCoord="600"/>
     </arc>
     <arc id="A24" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ENTRY" target="W_ENTRYSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -757,8 +757,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="345" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="390" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="600"/>
     </arc>
     <arc id="A25" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_INPUT" target="W_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -776,8 +776,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="270" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="315" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="210" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="255" yCoord="600"/>
     </arc>
     <arc id="A27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_ENTRYCHECK" target="W_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -795,8 +795,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="394" yCoord="665"/>
-      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="605"/>
+      <arcpath arcPointType="false" id="0" xCoord="334" yCoord="665"/>
+      <arcpath arcPointType="false" id="1" xCoord="270" yCoord="605"/>
     </arc>
     <arc id="A26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_ENTRYSEGMENT" target="W_LEAVEENTRY" type="timed" weight="1">
       <hlinscription>
@@ -814,8 +814,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="480" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="600"/>
     </arc>
     <arc id="A28" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_LEAVEENTRY" target="W_ENTRYCHECK" type="normal" weight="1">
       <hlinscription>
@@ -833,8 +833,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="495" yCoord="605"/>
-      <arcpath arcPointType="false" id="1" xCoord="417" yCoord="666"/>
+      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="605"/>
+      <arcpath arcPointType="false" id="1" xCoord="357" yCoord="666"/>
     </arc>
     <arc id="A27" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ENTEREXIT" target="W_EXITSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -852,8 +852,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="480" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="510"/>
     </arc>
     <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_EXITSEGMENT" target="W_EXIT" type="timed" weight="1">
       <hlinscription>
@@ -871,8 +871,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="390" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="330" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="270" yCoord="510"/>
     </arc>
     <arc id="A30" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_EXIT" target="W_EXITCHECK" type="normal" weight="1">
       <hlinscription>
@@ -890,8 +890,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="505"/>
-      <arcpath arcPointType="false" id="1" xCoord="393" yCoord="444"/>
+      <arcpath arcPointType="false" id="0" xCoord="254" yCoord="505"/>
+      <arcpath arcPointType="false" id="1" xCoord="333" yCoord="444"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_EXITCHECK" target="W_ENTEREXIT" type="timed" weight="1">
       <hlinscription>
@@ -909,8 +909,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="417" yCoord="444"/>
-      <arcpath arcPointType="false" id="1" xCoord="494" yCoord="505"/>
+      <arcpath arcPointType="false" id="0" xCoord="357" yCoord="444"/>
+      <arcpath arcPointType="false" id="1" xCoord="434" yCoord="505"/>
     </arc>
     <arc id="A32" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ARRIVE" target="E_INPUT" type="normal" weight="1">
       <hlinscription>
@@ -928,8 +928,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1110" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="1050" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="1245" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="1185" yCoord="510"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_INPUT" target="E_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -947,8 +947,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1020" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="975" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="1155" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="1110" yCoord="510"/>
     </arc>
     <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ENTRY" target="E_ENTRYSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -966,8 +966,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="945" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="900" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="1080" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="1035" yCoord="510"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_ENTRYSEGMENT" target="E_LEAVEENTRY" type="timed" weight="1">
       <hlinscription>
@@ -985,8 +985,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="510"/>
+      <arcpath arcPointType="false" id="0" xCoord="1005" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="960" yCoord="510"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_LEAVEENTRY" target="E_ENTRYCHECK" type="normal" weight="1">
       <hlinscription>
@@ -1004,8 +1004,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="809" yCoord="505"/>
-      <arcpath arcPointType="false" id="1" xCoord="874" yCoord="445"/>
+      <arcpath arcPointType="false" id="0" xCoord="944" yCoord="505"/>
+      <arcpath arcPointType="false" id="1" xCoord="1009" yCoord="445"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_ENTRYCHECK" target="E_ENTRY" type="timed" weight="1">
       <hlinscription>
@@ -1023,8 +1023,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="896" yCoord="445"/>
-      <arcpath arcPointType="false" id="1" xCoord="959" yCoord="505"/>
+      <arcpath arcPointType="false" id="0" xCoord="1031" yCoord="445"/>
+      <arcpath arcPointType="false" id="1" xCoord="1094" yCoord="505"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ENTEREXIT" target="E_EXITSEGMENT" type="normal" weight="1">
       <hlinscription>
@@ -1042,8 +1042,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="825" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="960" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="1005" yCoord="600"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_EXITSEGMENT" target="E_EXIT" type="timed" weight="1">
       <hlinscription>
@@ -1061,8 +1061,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="900" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="975" yCoord="600"/>
+      <arcpath arcPointType="false" id="0" xCoord="1035" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="1110" yCoord="600"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_EXIT" target="E_EXITCHECK" type="normal" weight="1">
       <hlinscription>
@@ -1080,8 +1080,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="975" yCoord="600"/>
-      <arcpath arcPointType="false" id="1" xCoord="897" yCoord="652"/>
+      <arcpath arcPointType="false" id="0" xCoord="1110" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="1032" yCoord="652"/>
     </arc>
     <arc id="A41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_EXITCHECK" target="E_ENTEREXIT" type="timed" weight="1">
       <hlinscription>
@@ -1099,8 +1099,1458 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="873" yCoord="651"/>
-      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="605"/>
+      <arcpath arcPointType="false" id="0" xCoord="1008" yCoord="651"/>
+      <arcpath arcPointType="false" id="1" xCoord="945" yCoord="605"/>
+    </arc>
+  </net>
+  <net active="true" id="CENTER" type="P/T net">
+    <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="525" positionY="180">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="N_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="525" positionY="300">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="N_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="N_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="420" positionY="300">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="N_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="N_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="765" positionY="300">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="N_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="N_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="855" positionY="300">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="S_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="765" positionY="795">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="S_INPUT" initialMarking="0" invariant="&lt; inf" name="S_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="765" positionY="915">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="S_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="S_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="855" positionY="795">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="S_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="S_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="525" positionY="795">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="S_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="S_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="435" positionY="795">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="W_INPUT" initialMarking="0" invariant="&lt; inf" name="W_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="180" positionY="615">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="W_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="615">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="W_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="W_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="450">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="W_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="W_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="375">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="W_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="W_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="330" positionY="690">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="E_ENTRYSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_ENTRYSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="990" positionY="450">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_INPUT" initialMarking="0" invariant="&lt; inf" name="E_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="1140" positionY="450">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_EXITSEGMENT" initialMarking="0" invariant="&lt; inf" name="E_EXITSEGMENT" nameOffsetX="0" nameOffsetY="0" positionX="990" positionY="615">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="E_EXITCHECK" initialMarking="1" invariant="&lt; inf" name="E_EXITCHECK" nameOffsetX="0" nameOffsetY="0" positionX="990" positionY="675">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="E_ENTRYCHECK" initialMarking="1" invariant="&lt; inf" name="E_ENTRYCHECK" nameOffsetX="0" nameOffsetY="0" positionX="990" positionY="375">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+      <hlinitialMarking>
+        <text>1'dot</text>
+        <structure>
+          <add>
+            <subterm>
+              <numberof>
+                <subterm>
+                  <numberconstant value="1">
+                    <positive/>
+                  </numberconstant>
+                </subterm>
+                <subterm>
+                  <useroperator declaration="dot"/>
+                </subterm>
+              </numberof>
+            </subterm>
+          </add>
+        </structure>
+      </hlinitialMarking>
+    </place>
+    <place displayName="true" id="CENTER_NW" initialMarking="0" invariant="&lt; inf" name="CENTER_NW" nameOffsetX="0" nameOffsetY="0" positionX="525" positionY="450">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="CENTER_NE" initialMarking="0" invariant="&lt; inf" name="CENTER_NE" nameOffsetX="0" nameOffsetY="0" positionX="765" positionY="450">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="CENTER_SW" initialMarking="0" invariant="&lt; inf" name="CENTER_SW" nameOffsetX="0" nameOffsetY="0" positionX="525" positionY="615">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="CENTER_SE" initialMarking="0" invariant="&lt; inf" name="CENTER_SE" nameOffsetX="0" nameOffsetY="0" positionX="765" positionY="615">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ARRIVE" infiniteServer="false" name="N_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTRY" infiniteServer="false" name="N_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="240" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_LEAVEENTRY" infiniteServer="false" name="N_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="360" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_EXIT" infiniteServer="false" name="N_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="240" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_ENTEREXIT" infiniteServer="false" name="N_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="360" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_LEAVEENTRY" infiniteServer="false" name="S_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="735" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTRY" infiniteServer="false" name="S_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="855" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ARRIVE" infiniteServer="false" name="S_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="975" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_ENTEREXIT" infiniteServer="false" name="S_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="735" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_EXIT" infiniteServer="false" name="S_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="855" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_ARRIVE" infiniteServer="false" name="W_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="105" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_LEAVEENTRY" infiniteServer="false" name="W_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="420" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTRY" infiniteServer="false" name="W_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="255" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_EXIT" infiniteServer="false" name="W_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="225" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="W_ENTEREXIT" infiniteServer="false" name="W_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="405" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_LEAVEENTRY" infiniteServer="false" name="E_LEAVEENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="915" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ARRIVE" infiniteServer="false" name="E_ARRIVE" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1230" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTEREXIT" infiniteServer="false" name="E_ENTEREXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="915" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_EXIT" infiniteServer="false" name="E_EXIT" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1095" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="E_ENTRY" infiniteServer="false" name="E_ENTRY" nameOffsetX="0" nameOffsetY="0" player="0" positionX="1065" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Random" id="T0" infiniteServer="false" name="T0" nameOffsetX="0" nameOffsetY="0" player="0" positionX="645" positionY="450" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Random" id="T2" infiniteServer="false" name="T2" nameOffsetX="0" nameOffsetY="0" player="0" positionX="645" positionY="615" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="T3" infiniteServer="false" name="T3" nameOffsetX="0" nameOffsetY="0" player="0" positionX="525" positionY="525" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Random" id="T4" infiniteServer="false" name="T4" nameOffsetX="0" nameOffsetY="0" player="0" positionX="765" positionY="525" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <arc id="A0" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ARRIVE" target="N_INPUT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="150"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="180"/>
+    </arc>
+    <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_INPUT" target="N_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="210"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="240"/>
+    </arc>
+    <arc id="A2" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ENTRY" target="N_ENTRYSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="270"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="300"/>
+    </arc>
+    <arc id="A3" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_ENTRYSEGMENT" target="N_LEAVEENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="330"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="360"/>
+    </arc>
+    <arc id="A4" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_ENTRYCHECK" target="N_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="448" yCoord="307"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="256"/>
+    </arc>
+    <arc id="A5" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_LEAVEENTRY" target="N_ENTRYCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="535" yCoord="376"/>
+      <arcpath arcPointType="false" id="1" xCoord="448" yCoord="323"/>
+    </arc>
+    <arc id="A7" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_EXIT" target="N_EXITCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="785" yCoord="255"/>
+      <arcpath arcPointType="false" id="1" xCoord="858" yCoord="306"/>
+    </arc>
+    <arc id="A8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_EXITCHECK" target="N_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="858" yCoord="324"/>
+      <arcpath arcPointType="false" id="1" xCoord="785" yCoord="375"/>
+    </arc>
+    <arc id="A9" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ENTEREXIT" target="N_EXITSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="360"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="330"/>
+    </arc>
+    <arc id="A10" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_EXITSEGMENT" target="N_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="300"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="270"/>
+    </arc>
+    <arc id="A11" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ARRIVE" target="S_INPUT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="975"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="945"/>
+    </arc>
+    <arc id="A12" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_INPUT" target="S_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="915"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="885"/>
+    </arc>
+    <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTRY" target="S_ENTRYSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="855"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="825"/>
+    </arc>
+    <arc id="A14" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_ENTRYSEGMENT" target="S_LEAVEENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="795"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="765"/>
+    </arc>
+    <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTEREXIT" target="S_EXITSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="765"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="795"/>
+    </arc>
+    <arc id="A18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITSEGMENT" target="S_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="825"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="855"/>
+    </arc>
+    <arc id="A19" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTEREXIT" target="S_EXITCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="535" yCoord="751"/>
+      <arcpath arcPointType="false" id="1" xCoord="462" yCoord="802"/>
+    </arc>
+    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITCHECK" target="S_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="462" yCoord="819"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="871"/>
+    </arc>
+    <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_LEAVEENTRY" target="S_ENTRYCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="785" yCoord="750"/>
+      <arcpath arcPointType="false" id="1" xCoord="858" yCoord="801"/>
+    </arc>
+    <arc id="A22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_ENTRYCHECK" target="S_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="858" yCoord="819"/>
+      <arcpath arcPointType="false" id="1" xCoord="785" yCoord="870"/>
+    </arc>
+    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ARRIVE" target="W_INPUT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="125" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="180" yCoord="630"/>
+    </arc>
+    <arc id="A24" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ENTRY" target="W_ENTRYSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="630"/>
+    </arc>
+    <arc id="A25" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_INPUT" target="W_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="210" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="255" yCoord="630"/>
+    </arc>
+    <arc id="A27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_ENTRYCHECK" target="W_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="334" yCoord="695"/>
+      <arcpath arcPointType="false" id="1" xCoord="270" yCoord="635"/>
+    </arc>
+    <arc id="A26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_ENTRYSEGMENT" target="W_LEAVEENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="630"/>
+    </arc>
+    <arc id="A28" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_LEAVEENTRY" target="W_ENTRYCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="635"/>
+      <arcpath arcPointType="false" id="1" xCoord="357" yCoord="696"/>
+    </arc>
+    <arc id="A27" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_ENTEREXIT" target="W_EXITSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="405" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="345" yCoord="465"/>
+    </arc>
+    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_EXITSEGMENT" target="W_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="315" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="255" yCoord="465"/>
+    </arc>
+    <arc id="A30" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_EXIT" target="W_EXITCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="239" yCoord="460"/>
+      <arcpath arcPointType="false" id="1" xCoord="318" yCoord="399"/>
+    </arc>
+    <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_EXITCHECK" target="W_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="342" yCoord="399"/>
+      <arcpath arcPointType="false" id="1" xCoord="419" yCoord="460"/>
+    </arc>
+    <arc id="A32" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ARRIVE" target="E_INPUT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1230" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="465"/>
+    </arc>
+    <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_INPUT" target="E_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1140" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="1095" yCoord="465"/>
+    </arc>
+    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ENTRY" target="E_ENTRYSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1065" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="1020" yCoord="465"/>
+    </arc>
+    <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_ENTRYSEGMENT" target="E_LEAVEENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="990" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="945" yCoord="465"/>
+    </arc>
+    <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_LEAVEENTRY" target="E_ENTRYCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="929" yCoord="460"/>
+      <arcpath arcPointType="false" id="1" xCoord="994" yCoord="400"/>
+    </arc>
+    <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_ENTRYCHECK" target="E_ENTRY" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1016" yCoord="400"/>
+      <arcpath arcPointType="false" id="1" xCoord="1079" yCoord="460"/>
+    </arc>
+    <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_ENTEREXIT" target="E_EXITSEGMENT" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="945" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="990" yCoord="630"/>
+    </arc>
+    <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_EXITSEGMENT" target="E_EXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1020" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="1095" yCoord="630"/>
+    </arc>
+    <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_EXIT" target="E_EXITCHECK" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1095" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="1017" yCoord="682"/>
+    </arc>
+    <arc id="A41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_EXITCHECK" target="E_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="993" yCoord="681"/>
+      <arcpath arcPointType="false" id="1" xCoord="930" yCoord="635"/>
+    </arc>
+    <arc id="A42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NE" target="T0" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="765" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="465"/>
+    </arc>
+    <arc id="A43" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T0" target="CENTER_NW" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="655" yCoord="461"/>
+      <arcpath arcPointType="false" id="1" xCoord="555" yCoord="465"/>
+    </arc>
+    <arc id="A44" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NW" target="T3" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="539" yCoord="535"/>
+    </arc>
+    <arc id="A45" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T3" target="CENTER_SW" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="545" yCoord="545"/>
+      <arcpath arcPointType="false" id="1" xCoord="541" yCoord="615"/>
+    </arc>
+    <arc id="A46" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SW" target="T2" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="555" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="655" yCoord="631"/>
+    </arc>
+    <arc id="A47" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T2" target="CENTER_SE" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="665" yCoord="635"/>
+      <arcpath arcPointType="false" id="1" xCoord="765" yCoord="631"/>
+    </arc>
+    <arc id="A48" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T4" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="615"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="545"/>
+    </arc>
+    <arc id="A49" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T4" target="CENTER_NE" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="774" yCoord="535"/>
+      <arcpath arcPointType="false" id="1" xCoord="779" yCoord="480"/>
+    </arc>
+    <arc id="A50" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_LEAVEENTRY" target="CENTER_NW" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="390"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="450"/>
+    </arc>
+    <arc id="A51" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NE" target="N_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="450"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="390"/>
+    </arc>
+    <arc id="A52" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NW" target="W_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="435" yCoord="465"/>
+    </arc>
+    <arc id="A53" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_LEAVEENTRY" target="CENTER_SW" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="450" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="525" yCoord="630"/>
+    </arc>
+    <arc id="A54" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SW" target="S_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="540" yCoord="645"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="735"/>
+    </arc>
+    <arc id="A55" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_LEAVEENTRY" target="CENTER_SE" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="780" yCoord="735"/>
+      <arcpath arcPointType="false" id="1" xCoord="780" yCoord="645"/>
+    </arc>
+    <arc id="A56" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="E_ENTEREXIT" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="795" yCoord="630"/>
+      <arcpath arcPointType="false" id="1" xCoord="915" yCoord="630"/>
+    </arc>
+    <arc id="A57" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_LEAVEENTRY" target="CENTER_NE" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="915" yCoord="465"/>
+      <arcpath arcPointType="false" id="1" xCoord="795" yCoord="465"/>
+    </arc>
+    <arc id="I56" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NW" target="T0" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="555" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="655" yCoord="471"/>
+    </arc>
+    <arc id="I57" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SW" target="T3" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="539" yCoord="615"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="545"/>
+    </arc>
+    <arc id="I58" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T2" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="765" yCoord="629"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="625"/>
+    </arc>
+    <arc id="I59" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NE" target="T4" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="781" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="784" yCoord="535"/>
     </arc>
   </net>
   <feature isColored="false" isGame="false" isStochastic="false" isTimed="false"/>
