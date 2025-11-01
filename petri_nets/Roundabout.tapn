@@ -5861,7 +5861,7 @@
       <arcpath arcPointType="false" id="1" xCoord="990" yCoord="525"/>
     </arc>
     <arc id="I56" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NW" target="T0" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="750" yCoord="525"/>
+      <arcpath arcPointType="false" id="0" xCoord="750" yCoord="526"/>
       <arcpath arcPointType="false" id="1" xCoord="850" yCoord="529"/>
     </arc>
     <arc id="I57" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SW" target="T3" type="tapnInhibitor" weight="1">
@@ -5908,7 +5908,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="75"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="75"/>
       <arcpath arcPointType="false" id="1" xCoord="284" yCoord="100"/>
     </arc>
     <arc id="A65" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T5" target="CLEAR_EXIT_SEGMENTS" type="normal" weight="1">
@@ -5928,7 +5928,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="285" yCoord="110"/>
-      <arcpath arcPointType="false" id="1" xCoord="286" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="284" yCoord="135"/>
     </arc>
     <arc id="A66" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CLEAR_EXIT_SEGMENTS" target="T6" type="timed" weight="1">
       <hlinscription>
@@ -5946,7 +5946,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="165"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="165"/>
       <arcpath arcPointType="false" id="1" xCoord="284" yCoord="190"/>
     </arc>
     <arc id="A67" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CLEAR_CENTER" target="T7" type="timed" weight="1">
@@ -5965,7 +5965,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="255"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="255"/>
       <arcpath arcPointType="false" id="1" xCoord="284" yCoord="280"/>
     </arc>
     <arc id="A68" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T6" target="CLEAR_CENTER" type="normal" weight="1">
@@ -5985,7 +5985,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="285" yCoord="200"/>
-      <arcpath arcPointType="false" id="1" xCoord="286" yCoord="225"/>
+      <arcpath arcPointType="false" id="1" xCoord="284" yCoord="225"/>
     </arc>
     <arc id="A69" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T7" target="ENTER_CENTER" type="normal" weight="1">
       <hlinscription>
@@ -6004,7 +6004,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="285" yCoord="290"/>
-      <arcpath arcPointType="false" id="1" xCoord="286" yCoord="315"/>
+      <arcpath arcPointType="false" id="1" xCoord="284" yCoord="315"/>
     </arc>
     <arc id="A70" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="ENTER_CENTER" target="T8" type="timed" weight="1">
       <hlinscription>
@@ -6022,7 +6022,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="345"/>
       <arcpath arcPointType="false" id="1" xCoord="284" yCoord="370"/>
     </arc>
     <arc id="A71" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T8" target="ENTER_ENTRY_SEGMENTS" type="normal" weight="1">
@@ -6042,7 +6042,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="285" yCoord="380"/>
-      <arcpath arcPointType="false" id="1" xCoord="286" yCoord="405"/>
+      <arcpath arcPointType="false" id="1" xCoord="284" yCoord="405"/>
     </arc>
     <arc id="A72" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="ENTER_ENTRY_SEGMENTS" target="T9" type="timed" weight="1">
       <hlinscription>
@@ -6080,7 +6080,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="65" yCoord="234"/>
-      <arcpath arcPointType="false" id="1" xCoord="105" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="105" yCoord="238"/>
     </arc>
     <arc id="A74" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T9" target="START_PHASE" type="normal" weight="1">
       <hlinscription>
@@ -6271,7 +6271,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="730" yCoord="437"/>
-      <arcpath arcPointType="false" id="1" xCoord="300" yCoord="334"/>
+      <arcpath arcPointType="false" id="1" xCoord="300" yCoord="333"/>
     </arc>
     <arc id="A85" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_LEAVEENTRY" target="ENTER_CENTER" type="normal" weight="1">
       <hlinscription>
@@ -7294,7 +7294,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PROCEED_ROUNDABOUT" initialMarking="0" invariant="&lt; inf" name="PROCEED_ROUNDABOUT" nameOffsetX="0" nameOffsetY="0" positionX="405" positionY="405">
+    <place displayName="true" id="PROCEED_CENTER" initialMarking="0" invariant="&lt; inf" name="PROCEED_CENTER" nameOffsetX="0" nameOffsetY="0" positionX="405" positionY="405">
       <type>
         <text>dot</text>
         <structure>
@@ -7335,6 +7335,14 @@
       </type>
     </place>
     <place displayName="true" id="CLEAR_CENTER_CONTROL" initialMarking="0" invariant="&lt; inf" name="CLEAR_CENTER_CONTROL" nameOffsetX="0" nameOffsetY="0" positionX="405" positionY="315">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="CARS_SERVED" initialMarking="0" invariant="&lt; inf" name="CARS_SERVED" nameOffsetX="0" nameOffsetY="0" positionX="1500" positionY="180">
       <type>
         <text>dot</text>
         <structure>
@@ -7412,7 +7420,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="944" yCoord="271"/>
+      <arcpath arcPointType="false" id="0" xCoord="947" yCoord="271"/>
       <arcpath arcPointType="false" id="1" xCoord="946" yCoord="300"/>
     </arc>
     <arc id="A2" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_ENTRY" target="N_ENTRYSEGMENT" type="normal" weight="1">
@@ -7432,7 +7440,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="946" yCoord="330"/>
-      <arcpath arcPointType="false" id="1" xCoord="944" yCoord="359"/>
+      <arcpath arcPointType="false" id="1" xCoord="947" yCoord="359"/>
     </arc>
     <arc id="A3" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_ENTRYSEGMENT" target="N_LEAVEENTRY" type="timed" weight="1">
       <hlinscription>
@@ -7489,7 +7497,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="941" yCoord="430"/>
-      <arcpath arcPointType="false" id="1" xCoord="853" yCoord="382"/>
+      <arcpath arcPointType="false" id="1" xCoord="854" yCoord="382"/>
     </arc>
     <arc id="A7" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_EXIT" target="N_EXITCHECK" type="normal" weight="1">
       <hlinscription>
@@ -7507,8 +7515,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1190" yCoord="315"/>
-      <arcpath arcPointType="false" id="1" xCoord="1262" yCoord="366"/>
+      <arcpath arcPointType="false" id="0" xCoord="1190" yCoord="320"/>
+      <arcpath arcPointType="false" id="1" xCoord="1262" yCoord="367"/>
     </arc>
     <arc id="A8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_EXITCHECK" target="N_ENTEREXIT" type="timed" weight="1">
       <hlinscription>
@@ -7564,7 +7572,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1184" yCoord="359"/>
+      <arcpath arcPointType="false" id="0" xCoord="1186" yCoord="359"/>
       <arcpath arcPointType="false" id="1" xCoord="1185" yCoord="330"/>
     </arc>
     <arc id="A11" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ARRIVE" target="S_INPUT" type="normal" weight="1">
@@ -7602,7 +7610,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1184" yCoord="975"/>
+      <arcpath arcPointType="false" id="0" xCoord="1186" yCoord="975"/>
       <arcpath arcPointType="false" id="1" xCoord="1185" yCoord="946"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTRY" target="S_ENTRYSEGMENT" type="normal" weight="1">
@@ -7640,7 +7648,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1184" yCoord="854"/>
+      <arcpath arcPointType="false" id="0" xCoord="1186" yCoord="854"/>
       <arcpath arcPointType="false" id="1" xCoord="1185" yCoord="825"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_ENTEREXIT" target="S_EXITSEGMENT" type="normal" weight="1">
@@ -7660,7 +7668,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="946" yCoord="825"/>
-      <arcpath arcPointType="false" id="1" xCoord="944" yCoord="854"/>
+      <arcpath arcPointType="false" id="1" xCoord="947" yCoord="854"/>
     </arc>
     <arc id="A18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_EXITSEGMENT" target="S_EXIT" type="timed" weight="1">
       <hlinscription>
@@ -8153,7 +8161,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="524"/>
+      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="525"/>
       <arcpath arcPointType="false" id="1" xCoord="1071" yCoord="520"/>
     </arc>
     <arc id="A43" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T0" target="CENTER_NW" type="normal" weight="1">
@@ -8489,7 +8497,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="419" yCoord="46"/>
+      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="46"/>
       <arcpath arcPointType="false" id="1" xCoord="419" yCoord="70"/>
     </arc>
     <arc id="A65" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T5" target="CLEAR_EXIT_SEGMENTS" type="normal" weight="1">
@@ -8509,7 +8517,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="420" yCoord="80"/>
-      <arcpath arcPointType="false" id="1" xCoord="419" yCoord="105"/>
+      <arcpath arcPointType="false" id="1" xCoord="422" yCoord="105"/>
     </arc>
     <arc id="A66" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CLEAR_EXIT_SEGMENTS" target="T6" type="timed" weight="1">
       <hlinscription>
@@ -8527,7 +8535,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="419" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="135"/>
       <arcpath arcPointType="false" id="1" xCoord="419" yCoord="161"/>
     </arc>
     <arc id="A69" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T7" target="ENTER_CENTER" type="normal" weight="1">
@@ -8547,7 +8555,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="420" yCoord="471"/>
-      <arcpath arcPointType="false" id="1" xCoord="419" yCoord="495"/>
+      <arcpath arcPointType="false" id="1" xCoord="422" yCoord="495"/>
     </arc>
     <arc id="A70" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="ENTER_CENTER" target="T8" type="timed" weight="1">
       <hlinscription>
@@ -8565,7 +8573,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="419" yCoord="525"/>
+      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="525"/>
       <arcpath arcPointType="false" id="1" xCoord="419" yCoord="551"/>
     </arc>
     <arc id="A71" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T8" target="ENTER_ENTRY_SEGMENTS" type="normal" weight="1">
@@ -8585,7 +8593,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="420" yCoord="561"/>
-      <arcpath arcPointType="false" id="1" xCoord="419" yCoord="585"/>
+      <arcpath arcPointType="false" id="1" xCoord="422" yCoord="585"/>
     </arc>
     <arc id="A72" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="ENTER_ENTRY_SEGMENTS" target="T9" type="timed" weight="1">
       <hlinscription>
@@ -8794,7 +8802,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="508"/>
+      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="509"/>
       <arcpath arcPointType="false" id="1" xCoord="941" yCoord="444"/>
     </arc>
     <arc id="A84" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_LEAVEENTRY" target="ENTER_CENTER" type="normal" weight="1">
@@ -9101,7 +9109,7 @@
       <arcpath arcPointType="false" id="0" xCoord="429" yCoord="133"/>
       <arcpath arcPointType="false" id="1" xCoord="941" yCoord="925"/>
     </arc>
-    <arc id="A98" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_ROUNDABOUT" target="T7" type="timed" weight="1">
+    <arc id="A98" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_CENTER" target="T7" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9117,7 +9125,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="419" yCoord="435"/>
+      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="435"/>
       <arcpath arcPointType="false" id="1" xCoord="419" yCoord="461"/>
     </arc>
     <arc id="A101" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="ENTER_EXITS" target="T13" type="timed" weight="1">
@@ -9136,7 +9144,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="419" yCoord="241"/>
+      <arcpath arcPointType="false" id="0" xCoord="422" yCoord="241"/>
       <arcpath arcPointType="false" id="1" xCoord="420" yCoord="270"/>
     </arc>
     <arc id="A100" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T6" target="ENTER_EXITS" type="normal" weight="1">
@@ -9175,7 +9183,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="420" yCoord="300"/>
-      <arcpath arcPointType="false" id="1" xCoord="415" yCoord="316"/>
+      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="316"/>
     </arc>
     <arc id="A103" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CLEAR_CENTER_CONTROL" target="T18" type="timed" weight="1">
       <hlinscription>
@@ -9193,10 +9201,10 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="414" yCoord="344"/>
+      <arcpath arcPointType="false" id="0" xCoord="427" yCoord="344"/>
       <arcpath arcPointType="false" id="1" xCoord="420" yCoord="359"/>
     </arc>
-    <arc id="A104" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T18" target="PROCEED_ROUNDABOUT" type="normal" weight="1">
+    <arc id="A104" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T18" target="PROCEED_CENTER" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9213,9 +9221,9 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="420" yCoord="390"/>
-      <arcpath arcPointType="false" id="1" xCoord="415" yCoord="406"/>
+      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="406"/>
     </arc>
-    <arc id="A105" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_ROUNDABOUT" target="T3" type="timed" weight="1">
+    <arc id="A105" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_CENTER" target="T3" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9234,7 +9242,7 @@
       <arcpath arcPointType="false" id="0" xCoord="434" yCoord="425"/>
       <arcpath arcPointType="false" id="1" xCoord="930" yCoord="600"/>
     </arc>
-    <arc id="A106" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T3" target="PROCEED_ROUNDABOUT" type="normal" weight="1">
+    <arc id="A106" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T3" target="PROCEED_CENTER" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9253,7 +9261,7 @@
       <arcpath arcPointType="false" id="0" xCoord="930" yCoord="600"/>
       <arcpath arcPointType="false" id="1" xCoord="434" yCoord="425"/>
     </arc>
-    <arc id="A115" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_ROUNDABOUT" target="T0" type="timed" weight="1">
+    <arc id="A115" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_CENTER" target="T0" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9272,7 +9280,7 @@
       <arcpath arcPointType="false" id="0" xCoord="435" yCoord="423"/>
       <arcpath arcPointType="false" id="1" xCoord="1061" yCoord="522"/>
     </arc>
-    <arc id="A107" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T0" target="PROCEED_ROUNDABOUT" type="normal" weight="1">
+    <arc id="A107" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T0" target="PROCEED_CENTER" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9291,7 +9299,7 @@
       <arcpath arcPointType="false" id="0" xCoord="1061" yCoord="516"/>
       <arcpath arcPointType="false" id="1" xCoord="435" yCoord="423"/>
     </arc>
-    <arc id="A116" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_ROUNDABOUT" target="T4" type="timed" weight="1">
+    <arc id="A116" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_CENTER" target="T4" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9310,7 +9318,7 @@
       <arcpath arcPointType="false" id="0" xCoord="435" yCoord="424"/>
       <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="600"/>
     </arc>
-    <arc id="A117" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T4" target="PROCEED_ROUNDABOUT" type="normal" weight="1">
+    <arc id="A117" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T4" target="PROCEED_CENTER" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9329,7 +9337,7 @@
       <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="600"/>
       <arcpath arcPointType="false" id="1" xCoord="435" yCoord="424"/>
     </arc>
-    <arc id="A118" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_ROUNDABOUT" target="T2" type="timed" weight="1">
+    <arc id="A118" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PROCEED_CENTER" target="T2" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9348,7 +9356,7 @@
       <arcpath arcPointType="false" id="0" xCoord="434" yCoord="427"/>
       <arcpath arcPointType="false" id="1" xCoord="1061" yCoord="694"/>
     </arc>
-    <arc id="A119" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T2" target="PROCEED_ROUNDABOUT" type="normal" weight="1">
+    <arc id="A119" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T2" target="PROCEED_CENTER" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -9539,7 +9547,7 @@
       <arcpath arcPointType="false" id="1" xCoord="1005" yCoord="552"/>
     </arc>
     <arc id="I120" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NW_CONTROL" target="T3" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="978" yCoord="566"/>
+      <arcpath arcPointType="false" id="0" xCoord="980" yCoord="566"/>
       <arcpath arcPointType="false" id="1" xCoord="949" yCoord="595"/>
     </arc>
     <arc id="A129" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T3" target="CENTER_SW_CONTROL" type="normal" weight="1">
@@ -9585,7 +9593,7 @@
       <arcpath arcPointType="false" id="1" xCoord="1127" yCoord="653"/>
     </arc>
     <arc id="I124" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE_CONTROL" target="T4" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="1151" yCoord="634"/>
+      <arcpath arcPointType="false" id="0" xCoord="1151" yCoord="635"/>
       <arcpath arcPointType="false" id="1" xCoord="1180" yCoord="605"/>
     </arc>
     <arc id="A131" inscription="1" nameOffsetX="0" nameOffsetY="0" source="T4" target="CENTER_NE_CONTROL" type="normal" weight="1">
@@ -9854,6 +9862,82 @@
     <arc id="I142" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SW_CONTROL" target="T18" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="976" yCoord="639"/>
       <arcpath arcPointType="false" id="1" xCoord="425" yCoord="384"/>
+    </arc>
+    <arc id="A144" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_EXIT" target="CARS_SERVED" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1190" yCoord="310"/>
+      <arcpath arcPointType="false" id="1" xCoord="1501" yCoord="200"/>
+    </arc>
+    <arc id="A145" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_EXIT" target="CARS_SERVED" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="525"/>
+      <arcpath arcPointType="false" id="1" xCoord="1501" yCoord="200"/>
+    </arc>
+    <arc id="A146" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_EXIT" target="CARS_SERVED" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="951" yCoord="930"/>
+      <arcpath arcPointType="false" id="1" xCoord="1506" yCoord="208"/>
+    </arc>
+    <arc id="A147" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_EXIT" target="CARS_SERVED" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="1514" yCoord="685"/>
+      <arcpath arcPointType="false" id="1" xCoord="1515" yCoord="210"/>
     </arc>
   </net>
   <feature isColored="false" isGame="false" isStochastic="false" isTimed="false"/>
