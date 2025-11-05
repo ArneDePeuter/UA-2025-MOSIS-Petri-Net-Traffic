@@ -9,7 +9,7 @@
       </declarations>
     </structure>
   </declaration>
-  <constant name="MAX_CENTER_STEPS" value="3"/>
+  <constant name="MAX_CENTER_STEPS" value="2"/>
   <net active="true" id="SEGMENTS" type="P/T net">
     <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="585" positionY="180">
       <type>
@@ -16245,8 +16245,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1070" yCoord="689"/>
-      <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="690"/>
+      <arcpath arcPointType="false" id="0" xCoord="1070" yCoord="696"/>
+      <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="691"/>
     </arc>
     <arc id="A48" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T4" type="timed" weight="1">
       <hlinscription>
@@ -16447,8 +16447,8 @@
       <arcpath arcPointType="false" id="1" xCoord="950" yCoord="605"/>
     </arc>
     <arc id="I56" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T2" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="691"/>
-      <arcpath arcPointType="false" id="1" xCoord="1070" yCoord="696"/>
+      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="690"/>
+      <arcpath arcPointType="false" id="1" xCoord="1070" yCoord="689"/>
     </arc>
     <arc id="I57" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NE" target="T4" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="1186" yCoord="540"/>
@@ -20238,13 +20238,13 @@
     </arc>
   </net>
   <net active="true" id="FINAL_ANNOTATED" type="P/T net">
-    <labels border="true" height="144" positionX="390" positionY="15" width="177">Here we check if the cars have moved further in the roundabout in the previous tick. If so, we transfer the counter (tracks how much steps the car did on the roundabout) to the next buffer in order to keep the counter with the car's position.</labels>
-    <labels border="true" height="77" positionX="0" positionY="870" width="192">We transfer the nonempty CENTER_CONTROL places to the corresponding buffer to increment the counter. </labels>
-    <labels border="true" height="37" positionX="45" positionY="990" width="132">Flush the buffer to the STORAGE place</labels>
-    <labels border="true" height="39" positionX="15" positionY="1125" width="222">Clear the exit segments, then CARS_SERVED gets incremented</labels>
-    <labels border="true" height="86" positionX="0" positionY="1335" width="207">Here we check for each exit if any cars actually chose to enter them during ENTER_EXIT phase. If so, then we force to dump the storage of the car that entered an exit</labels>
-    <labels border="true" height="90" positionX="1215" positionY="0" width="552">The counter (STORAGE) is there to block cars from looping around the roundabout. Additionally, in order to prevent reaching incorrect states of the system (e.g transferring the counter from one car to another) we use a buffer that we flush to corresponding storage. When a car moves one step in the roundabout, the storage transfers its tokens to the buffer of the next roundabout segment, then it gets flushed to the storage.</labels>
-    <labels border="true" height="52" positionX="1365" positionY="840" width="282">CENTER_CONTROL places prevent the cars from taking multiple steps within a single tick on the roundabout. </labels>
+    <labels border="true" height="145" positionX="390" positionY="15" width="178">Here we check if the cars have moved further in the roundabout in the previous tick. If so, we transfer the counter (tracks how much steps the car did on the roundabout) to the next buffer in order to keep the counter with the car's position.</labels>
+    <labels border="true" height="78" positionX="0" positionY="870" width="193">We transfer the nonempty CENTER_CONTROL places to the corresponding buffer to increment the counter. </labels>
+    <labels border="true" height="38" positionX="45" positionY="990" width="133">Flush the buffer to the STORAGE place</labels>
+    <labels border="true" height="40" positionX="15" positionY="1125" width="223">Clear the exit segments, then CARS_SERVED gets incremented</labels>
+    <labels border="true" height="87" positionX="0" positionY="1335" width="208">Here we check for each exit if any cars actually chose to enter them during ENTER_EXIT phase. If so, then we force to dump the storage of the car that entered an exit</labels>
+    <labels border="true" height="91" positionX="1215" positionY="0" width="553">The counter (STORAGE) is there to block cars from looping around the roundabout. Additionally, in order to prevent reaching incorrect states of the system (e.g transferring the counter from one car to another) we use a buffer that we flush to corresponding storage. When a car moves one step in the roundabout, the storage transfers its tokens to the buffer of the next roundabout segment, then it gets flushed to the storage.</labels>
+    <labels border="true" height="53" positionX="1365" positionY="840" width="283">CENTER_CONTROL places prevent the cars from taking multiple steps within a single tick on the roundabout. </labels>
     <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="930" positionY="240">
       <type>
         <text>dot</text>
@@ -21874,8 +21874,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="1070" yCoord="689"/>
-      <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="690"/>
+      <arcpath arcPointType="false" id="0" xCoord="1070" yCoord="696"/>
+      <arcpath arcPointType="false" id="1" xCoord="1170" yCoord="691"/>
     </arc>
     <arc id="A48" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T4" type="timed" weight="1">
       <hlinscription>
@@ -22076,8 +22076,8 @@
       <arcpath arcPointType="false" id="1" xCoord="950" yCoord="605"/>
     </arc>
     <arc id="I56" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_SE" target="T2" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="691"/>
-      <arcpath arcPointType="false" id="1" xCoord="1070" yCoord="696"/>
+      <arcpath arcPointType="false" id="0" xCoord="1170" yCoord="690"/>
+      <arcpath arcPointType="false" id="1" xCoord="1070" yCoord="689"/>
     </arc>
     <arc id="I57" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CENTER_NE" target="T4" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="1186" yCoord="540"/>
@@ -22115,7 +22115,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="315" yCoord="1170"/>
+      <arcpath arcPointType="false" id="0" xCoord="316" yCoord="1170"/>
       <arcpath arcPointType="false" id="1" xCoord="315" yCoord="1185"/>
     </arc>
     <arc id="A69" inscription="1" nameOffsetX="0" nameOffsetY="0" source="ENTER_CENTER_T" target="ENTER_CENTER" type="normal" weight="1">
@@ -23601,7 +23601,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="935" yCoord="1110"/>
-      <arcpath arcPointType="false" id="1" xCoord="960" yCoord="1111"/>
+      <arcpath arcPointType="false" id="1" xCoord="960" yCoord="1109"/>
     </arc>
     <arc id="A185" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="BUFFER_SE" target="FLUSH_BUFFER_SE" type="timed" weight="1">
       <hlinscription>
@@ -24186,7 +24186,7 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="285" yCoord="795"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="795"/>
       <arcpath arcPointType="false" id="1" xCoord="279" yCoord="835"/>
     </arc>
     <arc id="A223" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CHECK_ISMOVED_LEFT" target="ISMOVED_LEFT_NO" type="timed" weight="1">
@@ -24843,7 +24843,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="285" yCoord="845"/>
-      <arcpath arcPointType="false" id="1" xCoord="308" yCoord="902"/>
+      <arcpath arcPointType="false" id="1" xCoord="309" yCoord="901"/>
     </arc>
     <arc id="A255" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="CHECK_EXIT_W" target="STORAGE_OCCUPIED_NW" type="timed" weight="1">
       <hlinscription>
