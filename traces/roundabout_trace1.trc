@@ -1,13 +1,104 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <trace>
-  <transition id="FINAL_ANNOTATED_N_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_N_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_E_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_E_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_S_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_S_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_W_ARRIVE"/>
-  <transition id="FINAL_ANNOTATED_W_ARRIVE"/>
+  <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
+    <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ISMOVED_TOP_NO">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_ISMOVED_TOP"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ISMOVED_RIGHT_NO">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_ISMOVED_RIGHT"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ISMOVED_DOWN_NO">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_ISMOVED_DOWN"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ISMOVED_LEFT_NO">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_ISMOVED_LEFT"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_FLUSH_BUFFERS_T">
+    <token age="0" place="FINAL_ANNOTATED_CLEAR_CENTER_CONTROL"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS_T">
+    <token age="0" place="FINAL_ANNOTATED_FLUSH_BUFFERS"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTER_EXITS_T">
+    <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_CHECK_EXITS">
+    <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_STORAGE_EMPTY_NW">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_EXIT_W"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_STORAGE_EMPTY_NE">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_EXIT_N"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_STORAGE_EMPTY_SE">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_EXIT_E"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_STORAGE_EMPTY_SW">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_EXIT_S"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTER_CENTER_T">
+    <token age="0" place="FINAL_ANNOTATED_PROCEED_CENTER"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTRY_N_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_BEGIN_ENTRY_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTRY_E_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_CENTER_E"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTRY_S_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_CENTER_S"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_ENTRY_W_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_CENTER_W"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_BEGIN_INPUT_CHECK_T">
+    <token age="0" place="FINAL_ANNOTATED_END_ENTRY_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_INPUT_N_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_BEGIN_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_INPUT_E_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_E"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_INPUT_S_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_S"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_INPUT_W_EMPTY">
+    <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_W"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
+    <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_N_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_N_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_W_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_W_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_E_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_E_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_S_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_S_ARRIVE">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
+  </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
   </transition>
@@ -117,8 +208,11 @@
     <token age="0" place="FINAL_ANNOTATED_INPUT_W_MOVE"/>
     <token age="0" place="FINAL_ANNOTATED_W_ENTRYSEGMENT"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
@@ -263,8 +357,11 @@
     <token age="0" place="FINAL_ANNOTATED_INPUT_W_MOVE"/>
     <token age="0" place="FINAL_ANNOTATED_W_ENTRYSEGMENT"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
@@ -295,15 +392,15 @@
     <token age="0" place="FINAL_ANNOTATED_CENTER_NW"/>
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_S_ENTEREXIT">
-    <token age="0" place="FINAL_ANNOTATED_CENTER_SW"/>
-    <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
-    <token age="0" place="FINAL_ANNOTATED_S_EXITCHECK"/>
-  </transition>
   <transition id="FINAL_ANNOTATED_E_ENTEREXIT">
     <token age="0" place="FINAL_ANNOTATED_E_EXITCHECK"/>
     <token age="0" place="FINAL_ANNOTATED_CENTER_SE"/>
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_S_ENTEREXIT">
+    <token age="0" place="FINAL_ANNOTATED_CENTER_SW"/>
+    <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
+    <token age="0" place="FINAL_ANNOTATED_S_EXITCHECK"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_EXITS">
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
@@ -393,8 +490,11 @@
   <transition id="FINAL_ANNOTATED_INPUT_W_EMPTY">
     <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_W"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
@@ -429,16 +529,16 @@
   <transition id="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS_T">
     <token age="0" place="FINAL_ANNOTATED_FLUSH_BUFFERS"/>
   </transition>
+  <transition id="FINAL_ANNOTATED_E_EXIT">
+    <token age="0" place="FINAL_ANNOTATED_E_EXITSEGMENT"/>
+    <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
+  </transition>
   <transition id="FINAL_ANNOTATED_S_EXIT">
     <token age="0" place="FINAL_ANNOTATED_S_EXITSEGMENT"/>
     <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
   </transition>
   <transition id="FINAL_ANNOTATED_W_EXIT">
     <token age="0" place="FINAL_ANNOTATED_W_EXITSEGMENT"/>
-    <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
-  </transition>
-  <transition id="FINAL_ANNOTATED_E_EXIT">
-    <token age="0" place="FINAL_ANNOTATED_E_EXITSEGMENT"/>
     <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
   </transition>
   <transition id="FINAL_ANNOTATED_ENTER_EXITS_T">
@@ -449,15 +549,15 @@
     <token age="0" place="FINAL_ANNOTATED_CENTER_NE"/>
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_S_ENTEREXIT">
-    <token age="0" place="FINAL_ANNOTATED_CENTER_SW"/>
-    <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
-    <token age="0" place="FINAL_ANNOTATED_S_EXITCHECK"/>
-  </transition>
   <transition id="FINAL_ANNOTATED_E_ENTEREXIT">
     <token age="0" place="FINAL_ANNOTATED_E_EXITCHECK"/>
     <token age="0" place="FINAL_ANNOTATED_CENTER_SE"/>
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_S_ENTEREXIT">
+    <token age="0" place="FINAL_ANNOTATED_CENTER_SW"/>
+    <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
+    <token age="0" place="FINAL_ANNOTATED_S_EXITCHECK"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_EXITS">
     <token age="0" place="FINAL_ANNOTATED_ENTER_EXITS"/>
@@ -529,8 +629,11 @@
   <transition id="FINAL_ANNOTATED_INPUT_W_EMPTY">
     <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_W"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
@@ -573,16 +676,16 @@
   <transition id="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS_T">
     <token age="0" place="FINAL_ANNOTATED_FLUSH_BUFFERS"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_S_EXIT">
-    <token age="0" place="FINAL_ANNOTATED_S_EXITSEGMENT"/>
+  <transition id="FINAL_ANNOTATED_E_EXIT">
+    <token age="0" place="FINAL_ANNOTATED_E_EXITSEGMENT"/>
     <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
   </transition>
   <transition id="FINAL_ANNOTATED_N_EXIT">
     <token age="0" place="FINAL_ANNOTATED_N_EXITSEGMENT"/>
     <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_E_EXIT">
-    <token age="0" place="FINAL_ANNOTATED_E_EXITSEGMENT"/>
+  <transition id="FINAL_ANNOTATED_S_EXIT">
+    <token age="0" place="FINAL_ANNOTATED_S_EXITSEGMENT"/>
     <token age="0" place="FINAL_ANNOTATED_CLEAR_EXIT_SEGMENTS"/>
   </transition>
   <transition id="FINAL_ANNOTATED_ENTER_EXITS_T">
@@ -659,8 +762,11 @@
   <transition id="FINAL_ANNOTATED_INPUT_W_EMPTY">
     <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_W"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
   <transition id="FINAL_ANNOTATED_CHECK_ISMOVED">
     <token age="0" place="FINAL_ANNOTATED_START_PHASE"/>
@@ -739,7 +845,10 @@
   <transition id="FINAL_ANNOTATED_INPUT_W_EMPTY">
     <token age="0" place="FINAL_ANNOTATED_CHECK_INPUT_W"/>
   </transition>
-  <transition id="FINAL_ANNOTATED_END_TICK">
+  <transition id="FINAL_ANNOTATED_CARS_ARRIVE_T">
     <token age="0" place="FINAL_ANNOTATED_END_INPUT_CHECK"/>
+  </transition>
+  <transition id="FINAL_ANNOTATED_END_TICK">
+    <token age="0" place="FINAL_ANNOTATED_CARS_ARRIVE"/>
   </transition>
 </trace>
