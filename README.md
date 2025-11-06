@@ -11,7 +11,7 @@
 ![roundabout](output/Roundabout.png)
 This Petri net models the roundabout fully as described in the assignment, including the additional semantics. It keeps a counter (buffer + storage places) that moves together with the car along the roundabout and increments every time the car moves on the center. When this counter reaches two, the corresponding car is blocked from moving further in the center and is thus forced to exit. This prevents the car from looping as well as from exiting the same direction that it entered from. 
 
-The following diagram depicts the petri net in an abstract, intuitive manner:
+The following diagram abstracts the petri net and demonstrates its structure in an intuitive manner:
 ![roundabout_diagram](output/roundabout_diagram.png)
 ## 2. Simulation Trace
 ### Trace 1: 2 cars arrive from each direction in the first tick. No other cars arrive during the simulation.
@@ -32,7 +32,7 @@ The simulation trace of this scenario can be found in `/traces/roundabout_scenar
 * 3 second-wave cars enter the roundabout, one has to wait on the eastern car to move
 #### Tick 5
 * Buffer of eastern car flushed to storage (counter = 1)
-* Exit segments of 3 cars cleared => cars served counter increment thrice
+* Exit segments of 3 cars cleared => cars served counter incremented thrice
 * 3 second-wave cars enter exit
 * Eastern car procedes to SW
   * Buffer incremented
@@ -41,12 +41,12 @@ The simulation trace of this scenario can be found in `/traces/roundabout_scenar
 * Storage of eastern car's previous position transferred to the buffer of car's current position
 * Buffer of eastern car flushed to the corresponding storage
 * Now its counter equals to two => cannot move further
-* 3 second-wave cars cleared from exit
+* 3 second-wave cars cleared from exit => cars served = 6
 * Eastern car moves to exit
   * Its storage is then dumped
 * Last second-wave car moves to exit
 #### Tick 7
-* Both cars are cleared from exit
+* Both cars are cleared from exit => cars served = 8
 #### Is there a livelock or a deadlock?
 There is neither because each car moves randomly on the roundabout as instructed in the assignment. This means if there are cars in the system, then there will always be some productive activity. The only time a system is not productive during a tick is when all cars are on the roundabout and they all choose not to move, but this still would not be considered a livelock because eventually they would move, because of the randomness.
 ### Trace 2: One car arrives alternatingly from each direction until 8 cars have arrived. No other cars arrive during the simulation.
