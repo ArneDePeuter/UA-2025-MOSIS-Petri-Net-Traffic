@@ -15,7 +15,7 @@ The following diagram abstracts the petri net and demonstrates its structure in 
 ![roundabout_diagram](output/roundabout_diagram.png)
 ## 2. Simulation Trace
 ### Trace 1: 2 cars arrive from each direction in the first tick. No other cars arrive during the simulation.
-The simulation trace of this scenario can be found in `/traces/roundabout_scenario1.trc`. Let's describe what happens for each tick in this trace:
+The simulation trace of this scenario can be found in `/traces/roundabout_trace1.trc`. Let's describe what happens for each tick in this trace:
 #### Tick 1
 * 2 cars arrive from each direction (N, W, S, E) in input buffer `*_ARRIVE`
 #### Tick 2
@@ -50,3 +50,5 @@ The simulation trace of this scenario can be found in `/traces/roundabout_scenar
 #### Is there a livelock or a deadlock?
 There is neither because each car moves randomly on the roundabout as instructed in the assignment. This means if there are cars in the system, then there will always be some productive activity. The only time a system is not productive during a tick is when all cars are on the roundabout and they all choose not to move, but this still would not be considered a livelock because eventually they would move, because of the randomness.
 ### Trace 2: One car arrives alternatingly from each direction until 8 cars have arrived. No other cars arrive during the simulation.
+The simulation trace of this scenario can be found in `/traces/roundabout_trace2.trc`.
+#### Is there a livelock or a deadlock?
