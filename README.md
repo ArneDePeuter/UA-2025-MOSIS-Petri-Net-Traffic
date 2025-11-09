@@ -146,3 +146,18 @@ PROCEED CENTER: PROCEED_CENTER_T
 CLEAR EXIT SEGMENTS: S, W  
 #### Is there a livelock or a deadlock?
 There is neither again. Because the cars choose how to move randomly, and the entry and exit parts are deterministic, there will never be a livelock or a deadlock.
+
+## 3. Preliminary analysis
+### Argue why your solution would (not) produce an infinite reachability graph.
+It would definitely produce an infinite reachability graph because:
+1. The amount of ticks is not restricted, which means the simulation can go on forever
+2. The amount of cars that may arrive at the input in one tick is unbounded, which means we can keep firing the `*_ARRIVE` transition for any direction infinitely.
+
+### Can you add/remove one/multiple place(s)/transition(s)/arc(s) such that the reachability graph becomes finite if it was infinite (or vice-versa)?
+In order to produce a finite reachability graph, a representative variant of the model was created by restricting the amount of cars that can arrive at the input in one tick as well as the number of the ticks possible. 
+
+This was done by using an inhibitor arc on the transition of start phase as well as inhibitor arcs for each `*_ARRIVE` transition, setting weight as 2 for each of them, thus limiting the simulation to just two ticks and to two cars arriving in one tick. 
+
+The representative variant can be found in `petri_nets/roundabout.tapn`, while the original is in `petri_nets/roundabout_components.tapn`.
+
+### Generate the reachability graph and discuss any patterns you identify.
