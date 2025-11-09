@@ -50,5 +50,99 @@ The simulation trace of this scenario can be found in `/traces/roundabout_trace1
 #### Is there a livelock or a deadlock?
 There is neither because each car moves randomly on the roundabout as instructed in the assignment. This means if there are cars in the system, then there will always be some productive activity. The only time a system is not productive during a tick is when all cars are on the roundabout and they all choose not to move, but this still would not be considered a livelock because eventually they would move, because of the randomness.
 ### Trace 2: One car arrives alternatingly from each direction until 8 cars have arrived. No other cars arrive during the simulation.
-The simulation trace of this scenario can be found in `/traces/roundabout_trace2.trc`.
+The simulation trace of this scenario can be found in `/traces/roundabout_trace2.trc`. Because this trace is longer than the first one, we will use the following format to describe each tick i:
+
+```
+TICK i:
+STORAGE TRANSFERS (STORAGE -> BUFFER): When a car moves around the center, it has to transfer the previous counter to its current counter
+
+FLUSH BUFFERS (BUFFER -> STORAGE): All the new work done with the counter (# tokens in buffer) is flushed to the storage
+
+CLEAR EXIT SEGMENTS: Clearing the cars in the exit.
+
+ENTER EXITS (CENTER -> EXIT): Entering the exit from the center.
+
+CLEAR STORAGE: When a car enters an exit, the counter of that car needs to be cleared 
+
+PROCEED CENTER: Moving further in the center.
+
+INPUT->ENTRY: Entering the entry segment.
+
+ENTRY->CENTER: Entering a roundabout/center segment from an entry segment.
+
+CARS ARRIVED: The phase where cars arrive at the input.
+```
+
+Now we will describe the second trace using the format:
+#### TICK 1
+CARS ARRIVED: N  
+
+#### TICK 2
+INPUT->ENTRY: N  
+CARS ARRIVED: W  
+
+#### TICK 3
+INPUT->ENTRY: E, W  
+ENTRY->CENTER: N  
+CARS ARRIVED: S  
+
+#### TICK 4
+ENTER EXITS (CENTER -> EXIT): W  
+INPUT->ENTRY: E, S  
+ENTRY->CENTER: W  
+CARS ARRIVED: E  
+
+#### TICK 5
+CLEAR EXIT SEGMENTS: W  
+ENTER EXITS (CENTER -> EXIT): S  
+PROCEED CENTER: PROCEED_CENTER_T  
+INPUT->ENTRY: E  
+ENTRY->CENTER: S  
+CARS ARRIVED: N  
+
+#### TICK 6
+CLEAR EXIT SEGMENTS: S  
+ENTER EXITS (CENTER -> EXIT): E  
+INPUT->ENTRY: N  
+ENTRY->CENTER: E  
+CARS ARRIVED: W  
+
+#### TICK 7
+CLEAR EXIT SEGMENTS: E  
+ENTER EXITS (CENTER -> EXIT): N  
+INPUT->ENTRY: E, W  
+ENTRY->CENTER: N  
+CARS ARRIVED: S  
+
+#### TICK 8
+CLEAR EXIT SEGMENTS: N  
+ENTER EXITS (CENTER -> EXIT): W  
+INPUT->ENTRY: E, S  
+ENTRY->CENTER: W  
+CARS ARRIVED: E  
+
+#### TICK 9
+CLEAR EXIT SEGMENTS: W  
+ENTER EXITS (CENTER -> EXIT): S  
+PROCEED CENTER: PROCEED_CENTER_T  
+INPUT->ENTRY: E  
+ENTRY->CENTER: S  
+#### TICK 10
+CLEAR EXIT SEGMENTS: S  
+ENTRY->CENTER: E  
+#### TICK 11
+PROCEED CENTER: NW, NE  
+#### TICK 12
+STORAGE TRANSFERS (STORAGE -> BUFFER): N, E  
+FLUSH BUFFERS (BUFFER -> STORAGE): NE, NW  
+PROCEED CENTER: SW, NW  
+#### TICK 13
+STORAGE TRANSFERS (STORAGE -> BUFFER): N, W  
+FLUSH BUFFERS (BUFFER -> STORAGE): NW, NW, SW, SW  
+ENTER EXITS (CENTER -> EXIT): S, W  
+CLEAR STORAGE: NW, NW, SW, SW  
+PROCEED CENTER: PROCEED_CENTER_T  
+#### TICK 14
+CLEAR EXIT SEGMENTS: S, W  
 #### Is there a livelock or a deadlock?
+There is neither again. Because the cars choose how to move randomly, and the entry and exit parts are deterministic, there will never be a livelock or a deadlock.
