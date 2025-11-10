@@ -462,6 +462,22 @@
       </structure>
     </type>
   </shared-place>
+  <shared-place initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served">
+    <type>
+      <text>dot</text>
+      <structure>
+        <usersort declaration="dot"/>
+      </structure>
+    </type>
+  </shared-place>
+  <shared-place initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Ticks">
+    <type>
+      <text>dot</text>
+      <structure>
+        <usersort declaration="dot"/>
+      </structure>
+    </type>
+  </shared-place>
   <net active="true" id="Intersection" type="P/T net">
     <place displayName="true" id="N_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Entry_Roadsegment" nameOffsetX="0" nameOffsetY="0" positionX="390" positionY="105">
       <type>
@@ -707,6 +723,22 @@
         </structure>
       </type>
     </place>
+    <place displayName="true" id="Cars_Served" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served" nameOffsetX="47" nameOffsetY="-8" positionX="75" positionY="45">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
+    <place displayName="true" id="Ticks" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Ticks" nameOffsetX="28" nameOffsetY="-12" positionX="165" positionY="45">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
+    </place>
   </net>
   <net active="true" id="North" type="P/T net">
     <place displayName="true" id="N_Exit_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Exit_Roadsegment" nameOffsetX="67" nameOffsetY="1" positionX="540" positionY="195">
@@ -923,6 +955,14 @@
           </add>
         </structure>
       </hlinitialMarking>
+    </place>
+    <place displayName="true" id="Cars_Served" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="120">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
     </place>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Leave_N_Exit_Roadsegment" infiniteServer="false" name="Leave_N_Exit_Roadsegment" nameOffsetX="87" nameOffsetY="-5" player="0" positionX="315" positionY="195" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Enter_N_Entry_Roadsegment" infiniteServer="false" name="Enter_N_Entry_Roadsegment" nameOffsetX="96" nameOffsetY="33" player="0" positionX="330" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
@@ -1485,6 +1525,25 @@
       <arcpath arcPointType="false" id="0" xCoord="105" yCoord="555"/>
       <arcpath arcPointType="false" id="1" xCoord="105" yCoord="585"/>
     </arc>
+    <arc id="A33" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Leave_N_Exit_Roadsegment" target="Cars_Served" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="329" yCoord="205"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="150"/>
+    </arc>
   </net>
   <net active="true" id="East" type="P/T net">
     <place displayName="true" id="E_Exit_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Exit_Roadsegment" nameOffsetX="67" nameOffsetY="1" positionX="540" positionY="195">
@@ -1720,6 +1779,14 @@
           </add>
         </structure>
       </hlinitialMarking>
+    </place>
+    <place displayName="true" id="Cars_Served" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="120">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
     </place>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Leave_E_Exit_Roadsegment" infiniteServer="false" name="Leave_E_Exit_Roadsegment" nameOffsetX="87" nameOffsetY="-5" player="0" positionX="315" positionY="195" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Enter_E_Entry_Roadsegment" infiniteServer="false" name="Enter_E_Entry_Roadsegment" nameOffsetX="96" nameOffsetY="33" player="0" positionX="330" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
@@ -2282,6 +2349,25 @@
       <arcpath arcPointType="false" id="0" xCoord="105" yCoord="555"/>
       <arcpath arcPointType="false" id="1" xCoord="105" yCoord="585"/>
     </arc>
+    <arc id="A33" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Leave_E_Exit_Roadsegment" target="Cars_Served" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="329" yCoord="205"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="150"/>
+    </arc>
   </net>
   <net active="true" id="South" type="P/T net">
     <place displayName="true" id="S_Exit_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Exit_Roadsegment" nameOffsetX="67" nameOffsetY="1" positionX="540" positionY="195">
@@ -2517,6 +2603,14 @@
           </add>
         </structure>
       </hlinitialMarking>
+    </place>
+    <place displayName="true" id="Cars_Served" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="120">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
     </place>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Leave_S_Exit_Roadsegment" infiniteServer="false" name="Leave_S_Exit_Roadsegment" nameOffsetX="87" nameOffsetY="-5" player="0" positionX="315" positionY="195" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Enter_S_Entry_Roadsegment" infiniteServer="false" name="Enter_S_Entry_Roadsegment" nameOffsetX="96" nameOffsetY="33" player="0" positionX="330" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
@@ -3079,6 +3173,25 @@
       <arcpath arcPointType="false" id="0" xCoord="105" yCoord="555"/>
       <arcpath arcPointType="false" id="1" xCoord="105" yCoord="585"/>
     </arc>
+    <arc id="A33" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Leave_S_Exit_Roadsegment" target="Cars_Served" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="329" yCoord="205"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="150"/>
+    </arc>
   </net>
   <net active="true" id="West" type="P/T net">
     <place displayName="true" id="W_Exit_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Exit_Roadsegment" nameOffsetX="67" nameOffsetY="1" positionX="540" positionY="195">
@@ -3314,6 +3427,14 @@
           </add>
         </structure>
       </hlinitialMarking>
+    </place>
+    <place displayName="true" id="Cars_Served" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Cars_Served" nameOffsetX="0" nameOffsetY="0" positionX="315" positionY="120">
+      <type>
+        <text>dot</text>
+        <structure>
+          <usersort declaration="dot"/>
+        </structure>
+      </type>
     </place>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Leave_W_Exit_Roadsegment" infiniteServer="false" name="Leave_W_Exit_Roadsegment" nameOffsetX="87" nameOffsetY="-5" player="0" positionX="315" positionY="195" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Enter_W_Entry_Roadsegment" infiniteServer="false" name="Enter_W_Entry_Roadsegment" nameOffsetX="96" nameOffsetY="33" player="0" positionX="330" positionY="585" priority="0" urgent="false" value="1.0" weight="1.0"/>
@@ -3876,6 +3997,25 @@
       <arcpath arcPointType="false" id="0" xCoord="105" yCoord="555"/>
       <arcpath arcPointType="false" id="1" xCoord="105" yCoord="585"/>
     </arc>
+    <arc id="A33" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Leave_W_Exit_Roadsegment" target="Cars_Served" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="329" yCoord="205"/>
+      <arcpath arcPointType="false" id="1" xCoord="330" yCoord="150"/>
+    </arc>
   </net>
   <net active="true" id="Center" type="P/T net">
     <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="0" nameOffsetY="0" positionX="675" positionY="255">
@@ -4183,7 +4323,7 @@
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Ticks" initialMarking="0" invariant="&lt; inf" name="Ticks" nameOffsetX="61" nameOffsetY="15" positionX="330" positionY="30">
+    <place displayName="true" id="Ticks" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Ticks" nameOffsetX="61" nameOffsetY="15" positionX="330" positionY="30">
       <type>
         <text>dot</text>
         <structure>
@@ -4370,15 +4510,15 @@
       <arcpath arcPointType="false" id="0" xCoord="660" yCoord="270"/>
       <arcpath arcPointType="false" id="1" xCoord="660" yCoord="360"/>
     </arc>
-    <arc id="I10" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
+    <arc id="I6" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="306"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="366"/>
     </arc>
-    <arc id="I11" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="MTICK_CENTER_CLEAR" type="tapnInhibitor" weight="1">
+    <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="MTICK_CENTER_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="810" yCoord="615"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="615"/>
     </arc>
-    <arc id="I12" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_N" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
+    <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_N" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="726"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="786"/>
     </arc>
@@ -4436,8 +4576,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1236"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1285"/>
+      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="1237"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1295"/>
     </arc>
     <arc id="A26" inscription="1" nameOffsetX="0" nameOffsetY="0" source="MTICK_Could_Enter_N_Entry_Roadsegment" target="N_Entry_Roadsegment" type="normal" weight="1">
       <hlinscription>
@@ -4455,38 +4595,38 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1295"/>
-      <arcpath arcPointType="false" id="1" xCoord="737" yCoord="1237"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1285"/>
+      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1236"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+    <arc id="I13" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="741" yCoord="1242"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1285"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Input" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+    <arc id="I14" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Input" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1314"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1295"/>
     </arc>
-    <arc id="I23" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="347"/>
+    <arc id="I15" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="348"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="372"/>
     </arc>
-    <arc id="I24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="402"/>
+    <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="403"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="378"/>
     </arc>
-    <arc id="I25" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
+    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="444"/>
       <arcpath arcPointType="false" id="1" xCoord="664" yCoord="384"/>
     </arc>
-    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_E" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="767"/>
+    <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_E" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="768"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="792"/>
     </arc>
-    <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_S" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="822"/>
+    <arc id="I19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_S" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="823"/>
       <arcpath arcPointType="false" id="1" xCoord="665" yCoord="798"/>
     </arc>
-    <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_W" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_W" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="864"/>
       <arcpath arcPointType="false" id="1" xCoord="664" yCoord="804"/>
     </arc>
@@ -4566,11 +4706,11 @@
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="1462"/>
       <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1520"/>
     </arc>
-    <arc id="I36" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+    <arc id="I25" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="741" yCoord="1467"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1510"/>
     </arc>
-    <arc id="I37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Input" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Input" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1539"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1520"/>
     </arc>
@@ -4783,12 +4923,12 @@
       <arcpath arcPointType="false" id="0" xCoord="345" yCoord="90"/>
       <arcpath arcPointType="false" id="1" xCoord="345" yCoord="60"/>
     </arc>
-    <arc id="I49" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Input" target="MTICK_Couldnt_Enter_S_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1736"/>
+    <arc id="I38" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Input" target="MTICK_Couldnt_Enter_S_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="735" yCoord="1737"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1730"/>
     </arc>
-    <arc id="I50" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Input" target="MTICK_Couldnt_Enter_W_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1946"/>
+    <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Input" target="MTICK_Couldnt_Enter_W_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="750" yCoord="1947"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1940"/>
     </arc>
     <arc id="A57" inscription="1" nameOffsetX="0" nameOffsetY="0" source="MTICK_Could_Enter_S_Entry_Roadsegment" target="S_Entry_Roadsegment" type="normal" weight="1">
@@ -4807,8 +4947,8 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1730"/>
-      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1685"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1720"/>
+      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1684"/>
     </arc>
     <arc id="A58" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="MTICK_Could_Enter_S_Entry_Roadsegment" type="timed" weight="1">
       <hlinscription>
@@ -4826,14 +4966,14 @@
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1684"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1720"/>
+      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1685"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1730"/>
     </arc>
-    <arc id="I53" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="MTICK_Couldnt_Enter_S_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="739" yCoord="1690"/>
+    <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="MTICK_Couldnt_Enter_S_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="740" yCoord="1691"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1720"/>
     </arc>
-    <arc id="I54" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="MTICK_Couldnt_Enter_W_Entry_Roadsegment" type="tapnInhibitor" weight="1">
+    <arc id="I43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="MTICK_Couldnt_Enter_W_Entry_Roadsegment" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="755" yCoord="1886"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1930"/>
     </arc>
@@ -5181,7 +5321,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5200,7 +5340,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="211"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_N" type="timed" weight="1">
       <hlinscription>
@@ -5219,7 +5359,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -5238,7 +5378,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="N_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -5257,7 +5397,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -5276,7 +5416,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
     </arc>
     <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
       <hlinscription>
@@ -5295,15 +5435,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="241"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
     </arc>
-    <arc id="I30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
-    <arc id="I31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="746" yCoord="304"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5322,7 +5462,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="684" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5341,7 +5481,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="391"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5360,7 +5500,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="390"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="N_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -5379,7 +5519,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="174"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="N_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -5398,7 +5538,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="293"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="N_General" type="normal" weight="1">
       <hlinscription>
@@ -5417,7 +5557,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="613" yCoord="397"/>
+      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="390"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="N_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -5436,15 +5576,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
     </arc>
-    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="557" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="307"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
-    <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="416" yCoord="302"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_General" target="N_General_Path_Done" type="timed" weight="1">
       <hlinscription>
@@ -5463,7 +5603,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="472"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -5482,19 +5622,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="481"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="479"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="484"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I23" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="490"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
     </arc>
     <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5513,7 +5653,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="220" yCoord="331"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
     </arc>
     <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
       <hlinscription>
@@ -5532,7 +5672,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="390"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
     </arc>
     <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -5551,19 +5691,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="467"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
     </arc>
     <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="412"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="404"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5582,7 +5722,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="646" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5601,7 +5741,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5620,7 +5760,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="867" yCoord="476"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5639,7 +5779,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="640" yCoord="487"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5658,7 +5798,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5677,7 +5817,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="746" yCoord="487"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5696,7 +5836,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="747" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5715,7 +5855,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="490"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="495"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5734,7 +5874,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="866" yCoord="483"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Prio" type="normal" weight="1">
       <hlinscription>
@@ -5753,11 +5893,11 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="98"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
   </net>
   <net active="true" id="EPriority" type="P/T net">
@@ -5910,7 +6050,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5929,7 +6069,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="211"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_N" type="timed" weight="1">
       <hlinscription>
@@ -5948,7 +6088,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -5967,7 +6107,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="E_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -5986,7 +6126,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -6005,7 +6145,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
     </arc>
     <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
       <hlinscription>
@@ -6024,15 +6164,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="241"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
     </arc>
-    <arc id="I30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
-    <arc id="I31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="746" yCoord="304"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6051,7 +6191,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="684" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6070,7 +6210,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="391"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6089,7 +6229,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="390"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -6108,7 +6248,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="174"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="E_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6127,7 +6267,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="293"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="E_General" type="normal" weight="1">
       <hlinscription>
@@ -6146,7 +6286,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="613" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="405"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="E_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -6165,15 +6305,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
     </arc>
-    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="557" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="307"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
-    <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="416" yCoord="302"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_General" target="E_General_Path_Done" type="timed" weight="1">
       <hlinscription>
@@ -6192,7 +6332,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="472"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -6211,19 +6351,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="481"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="479"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="484"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I23" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="490"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
     </arc>
     <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6242,7 +6382,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="229" yCoord="331"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
     </arc>
     <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
       <hlinscription>
@@ -6261,7 +6401,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="390"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
     </arc>
     <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -6280,19 +6420,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="467"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
     </arc>
     <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="404"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="412"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6311,7 +6451,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="646" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6330,7 +6470,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6349,7 +6489,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="867" yCoord="476"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6368,7 +6508,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="640" yCoord="487"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6387,7 +6527,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6406,7 +6546,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="477"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6425,7 +6565,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6444,7 +6584,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="483"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6463,7 +6603,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="S_Prio" type="normal" weight="1">
       <hlinscription>
@@ -6482,11 +6622,11 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="98"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
   </net>
   <net active="true" id="SPriority" type="P/T net">
@@ -6639,7 +6779,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6658,7 +6798,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="211"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_S" type="timed" weight="1">
       <hlinscription>
@@ -6677,7 +6817,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -6696,7 +6836,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="S_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6715,7 +6855,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -6734,7 +6874,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
     </arc>
     <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
       <hlinscription>
@@ -6753,15 +6893,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="241"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
     </arc>
-    <arc id="I30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
-    <arc id="I31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="746" yCoord="304"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6780,7 +6920,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="684" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6799,7 +6939,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="391"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6818,7 +6958,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="817" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="390"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="S_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -6837,7 +6977,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="174"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="S_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6856,7 +6996,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="293"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="S_General" type="normal" weight="1">
       <hlinscription>
@@ -6875,7 +7015,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="613" yCoord="397"/>
+      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="390"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="S_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -6894,15 +7034,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
     </arc>
-    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="557" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="307"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
-    <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="416" yCoord="302"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_General" target="S_General_Path_Done" type="timed" weight="1">
       <hlinscription>
@@ -6921,7 +7061,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="472"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -6940,19 +7080,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="481"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="479"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="484"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I23" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="490"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
     </arc>
     <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6971,7 +7111,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="222" yCoord="331"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
     </arc>
     <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
       <hlinscription>
@@ -6990,7 +7130,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="390"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
     </arc>
     <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -7009,19 +7149,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="467"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
     </arc>
     <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="404"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="412"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7040,7 +7180,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="646" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7059,7 +7199,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7078,7 +7218,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="867" yCoord="476"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7097,7 +7237,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="640" yCoord="487"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7116,7 +7256,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7135,7 +7275,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="477"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7154,7 +7294,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7173,7 +7313,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="483"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7192,7 +7332,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="W_Prio" type="normal" weight="1">
       <hlinscription>
@@ -7211,11 +7351,11 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="98"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
   </net>
   <net active="true" id="WPriority" type="P/T net">
@@ -7387,7 +7527,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7406,7 +7546,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="211"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_W" type="timed" weight="1">
       <hlinscription>
@@ -7425,7 +7565,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="406" yCoord="136"/>
+      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
     </arc>
     <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -7444,7 +7584,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="W_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -7463,7 +7603,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
       <hlinscription>
@@ -7482,7 +7622,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
     </arc>
     <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
       <hlinscription>
@@ -7501,15 +7641,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="241"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
     </arc>
-    <arc id="I30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="301"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
-    <arc id="I31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
+    <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="746" yCoord="304"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7528,7 +7668,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="684" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7547,7 +7687,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="391"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7566,7 +7706,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="393"/>
+      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="390"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="W_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -7585,7 +7725,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="174"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="W_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -7604,7 +7744,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="293"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
     </arc>
     <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="W_General" type="normal" weight="1">
       <hlinscription>
@@ -7623,7 +7763,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="613" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="405"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="W_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -7642,15 +7782,15 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="421" yCoord="286"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
     </arc>
-    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="557" yCoord="302"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="307"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
-    <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
+    <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="416" yCoord="302"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_General" target="W_General_Path_Done" type="timed" weight="1">
       <hlinscription>
@@ -7669,7 +7809,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="472"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -7688,19 +7828,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="481"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="479"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="484"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
     </arc>
-    <arc id="I23" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="426" yCoord="490"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
     </arc>
     <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7719,7 +7859,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="229" yCoord="331"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
     </arc>
     <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
       <hlinscription>
@@ -7738,7 +7878,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="390"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
     </arc>
     <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -7757,19 +7897,19 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="226" yCoord="467"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
     </arc>
     <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="398"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="231" yCoord="404"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="412"/>
+      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7788,7 +7928,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="646" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7807,7 +7947,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="466"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7826,7 +7966,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="867" yCoord="476"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7845,7 +7985,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="640" yCoord="487"/>
+      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7864,7 +8004,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7883,7 +8023,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="747" yCoord="477"/>
+      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7902,7 +8042,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="350"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7921,7 +8061,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="483"/>
+      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7940,7 +8080,7 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="N_Prio" type="normal" weight="1">
       <hlinscription>
@@ -7959,11 +8099,11 @@
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="98"/>
+      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="427" yCoord="297"/>
+      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
     </arc>
   </net>
   <feature isColored="false" isGame="false" isStochastic="false" isTimed="false"/>
