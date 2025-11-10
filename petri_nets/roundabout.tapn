@@ -8656,12 +8656,5 @@
       <arcpath arcPointType="false" id="1" xCoord="330" yCoord="90"/>
     </arc>
   </net>
-  <query active="true" algorithmOption="CERTAIN_ZERO" approximationDenominator="0" capacity="8" colorFixpoint="false" coloredReduction="false" discreteInclusion="false" enableOverApproximation="false" enableUnderApproximation="false" extrapolationOption="null" gcd="false" hashTableSize="null" inclusionPlaces="*NONE*" name="Query Comment/Name Here" overApproximation="false" pTrie="false" partitioning="false" reduction="true" reductionOption="VerifyPN" searchOption="BFS" symmetricVars="false" symmetry="false" timeDarts="false" traceOption="SOME" type="CTL" useQueryReduction="true" useSiphonTrapAnalysis="false" useStubbornReduction="true" useTarOption="false" useTarjan="true">
-    <formula>
-      <exists-path>
-        <finally/>
-      </exists-path>
-    </formula>
-  </query>
   <feature isColored="false" isGame="false" isStochastic="false" isTimed="false"/>
 </pnml>
