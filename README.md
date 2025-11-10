@@ -147,17 +147,50 @@ CLEAR EXIT SEGMENTS: S, W
 #### Is there a livelock or a deadlock?
 There is neither again. Because the cars choose how to move randomly, and the entry and exit parts are deterministic, there will never be a livelock or a deadlock.
 
-## 3. Preliminary analysis
+## 3.1 Reachability + Coverability Analysis
 ### Argue why your solution would (not) produce an infinite reachability graph.
 It would definitely produce an infinite reachability graph because:
 1. The amount of ticks is not restricted, which means the simulation can go on forever
-2. The amount of cars that may arrive at the input in one tick is unbounded, which means we can keep firing the `*_ARRIVE` transition for any direction infinitely.
+2. The amount of cars that may arrive at the input in one tick is unbounded, which means we can keep firing the `[DIRECTION]_ARRIVE` transition for any direction infinitely.
 
 ### Can you add/remove one/multiple place(s)/transition(s)/arc(s) such that the reachability graph becomes finite if it was infinite (or vice-versa)?
-In order to produce a finite reachability graph, a representative variant of the model was created by restricting the amount of cars that can arrive at the input in one tick as well as the number of the ticks possible. 
+In order to produce a finite reachability graph, a representative variant of the model was created by restricting the amount of cars that can arrive at the input in one tick to just one as well as the number of the ticks possible.  This was done by using an inhibitor arc on the transition of start phase as well as inhibitor arcs for each `*_ARRIVE` transition.
 
-This was done by using an inhibitor arc on the transition of start phase as well as inhibitor arcs for each `*_ARRIVE` transition, setting weight as 2 for each of them, thus limiting the simulation to just two ticks and to two cars arriving in one tick. 
+Doing only this produced reachability graphs that were finite but extremely large (~5000 nodes for 3 ticks) and thus unreadable. This was because the order in which cars could arrive at the input was nondeterministic. Therefore, we made it deterministic by turning the one phase `CARS_ARRIVE` into 4 phases `CARS_ARRIVE_[DIRECTION]`.
 
 The representative variant can be found in `petri_nets/roundabout.tapn`, while the original is in `petri_nets/roundabout_components.tapn`.
 
 ### Generate the reachability graph and discuss any patterns you identify.
+Unfortunately, the reachability graph is extremely large (4 ticks, ~10K nodes) the moment we increase the number of ticks to the point where cars have arrived at the center and are able to move around nondeterministically. Due to this, it is very difficult to analyze the reachability graph.
+
+### Generate the coverability graph and discuss any patterns you identify.
+
+## 3.2 Invariant analysis
+### Generate the P-invariants (place-invariants) for the model and explain what they mean in terms of each system's dynamics.
+In general sense, a P-invariant of form $`M(x_1) + M(x_2) + ... + M(x_k) = n`$ means that for the sub-system containing places $`x_1, x_2, ..., x_k`$ and their connected transitions, the number of tokens will always amount to $`n`$.
+
+Generating the P-invariants for the roundabout Petri net, using the `--invariants` flag produces the following output:
+```
+P-Invariants:
+        M(REPRESENTATIVE.N_EXITCHECK) + M(REPRESENTATIVE.N_EXITSEGMENT) = 1
+        M(REPRESENTATIVE.E_ENTRYCHECK) + M(REPRESENTATIVE.E_ENTRYSEGMENT) = 1
+        M(REPRESENTATIVE.S_EXITCHECK) + M(REPRESENTATIVE.S_EXITSEGMENT) = 1
+        M(REPRESENTATIVE.N_ENTRYCHECK) + M(REPRESENTATIVE.N_ENTRYSEGMENT) = 1
+        M(REPRESENTATIVE.W_ENTRYCHECK) + M(REPRESENTATIVE.W_ENTRYSEGMENT) = 1
+        M(REPRESENTATIVE.BEGIN_ENTRY_CHECK) + M(REPRESENTATIVE.BEGIN_INPUT_CHECK) + M(REPRESENTATIVE.CARS_ARRIVE_E) + M(REPRESENTATIVE.CARS_ARRIVE_N) + M(REPRESENTATIVE.CARS_ARRIVE_S) + M(REPRESENTATIVE.CARS_ARRIVE_W) + M(REPRESENTATIVE.CENTER_E_ENTER) + M(REPRESENTATIVE.CENTER_N_ENTER) + M(REPRESENTATIVE.CENTER_S_ENTER) + M(REPRESENTATIVE.CENTER_W_ENTER) + M(REPRESENTATIVE.CHECK_CENTER_E) + M(REPRESENTATIVE.CHECK_CENTER_S) + M(REPRESENTATIVE.CHECK_CENTER_W) + M(REPRESENTATIVE.CHECK_EXIT_E) + M(REPRESENTATIVE.CHECK_EXIT_N) + M(REPRESENTATIVE.CHECK_EXIT_S) + M(REPRESENTATIVE.CHECK_EXIT_W) + M(REPRESENTATIVE.CHECK_INPUT_E) + M(REPRESENTATIVE.CHECK_INPUT_S) + M(REPRESENTATIVE.CHECK_INPUT_W) + M(REPRESENTATIVE.CHECK_ISMOVED_DOWN) + M(REPRESENTATIVE.CHECK_ISMOVED_LEFT) + M(REPRESENTATIVE.CHECK_ISMOVED_RIGHT) + M(REPRESENTATIVE.CHECK_ISMOVED_TOP) + M(REPRESENTATIVE.CLEAR_CENTER_CONTROL) + M(REPRESENTATIVE.CLEAR_EXIT_SEGMENTS) + M(REPRESENTATIVE.CLEAR_NESTORAGE) + M(REPRESENTATIVE.CLEAR_NWSTORAGE) + M(REPRESENTATIVE.CLEAR_SESTORAGE) + M(REPRESENTATIVE.CLEAR_SWSTORAGE) + M(REPRESENTATIVE.END_ENTRY_CHECK) + M(REPRESENTATIVE.END_INPUT_CHECK) + M(REPRESENTATIVE.ENTER_EXITS) + M(REPRESENTATIVE.FLUSH_BUFFERS) + M(REPRESENTATIVE.INPUT_E_MOVE) + M(REPRESENTATIVE.INPUT_N_ADD) + M(REPRESENTATIVE.INPUT_S_MOVE) + M(REPRESENTATIVE.INPUT_W_MOVE) + M(REPRESENTATIVE.PROCEED_CENTER) + M(REPRESENTATIVE.START_PHASE) + M(REPRESENTATIVE.TRANSFER_DOWN) + M(REPRESENTATIVE.TRANSFER_LEFT) + M(REPRESENTATIVE.TRANSFER_RIGHT) + M(REPRESENTATIVE.TRANSFER_TOP) = 1
+        M(REPRESENTATIVE.E_EXITCHECK) + M(REPRESENTATIVE.E_EXITSEGMENT) = 1
+        M(REPRESENTATIVE.W_EXITCHECK) + M(REPRESENTATIVE.W_EXITSEGMENT) = 1
+        M(REPRESENTATIVE.S_ENTRYCHECK) + M(REPRESENTATIVE.S_ENTRYSEGMENT) = 1
+```
+Each P-invariant is essentially one of the three things:
+1. The entry segment with its corresponding `[DIRECTION]_ENTRYCHECK` place have exactly one token at all times
+2. The exit segment with its corresponding `[DIRECTION]_EXITCHECK` place have exactly one token at all times
+3. All of the places that make up the clock, except `TICKS`, have exactly one token at all times
+### Which invariants did you expect? Which ones are surprising? Why?
+Each P-invariant was very much expected. The clock, excluding the `TICKS` place, will have exactly one token that repeatedly goes through the phases. Additionally, there is always exactly one token for each entry and exit segment, because the `[DIRECTION]_EXITCHECK` and `[DIRECTION]_ENTRYCHECK` places start with one token and are connected in a way that they lose it when a car enters the segment, and gain it back when they leave.
+
+In fact, this implies that the requirement for the entry and exit segments to be able to host at most one car at a time, is provably enforced by the Petri net.
+### Can you add a single place/transition/arc to the model that changes these invariants (for better or worse)? Your new model does not have to conform to the requirements.
+
+## 4. Use queries in TAPAAL to analyze the following aspects of each system and compare them:
+### Boundedness
