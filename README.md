@@ -182,7 +182,7 @@ P-Invariants:
         M(REPRESENTATIVE.W_EXITCHECK) + M(REPRESENTATIVE.W_EXITSEGMENT) = 1
         M(REPRESENTATIVE.S_ENTRYCHECK) + M(REPRESENTATIVE.S_ENTRYSEGMENT) = 1
 ```
-Each P-invariant is essentially one of the three things:
+Each P-invariant essentially represents one of the three things:
 1. The entry segment with its corresponding `[DIRECTION]_ENTRYCHECK` place have exactly one token at all times
 2. The exit segment with its corresponding `[DIRECTION]_EXITCHECK` place have exactly one token at all times
 3. All of the places that make up the clock, except `TICKS`, have exactly one token at all times
@@ -191,6 +191,12 @@ Each P-invariant was very much expected. The clock, excluding the `TICKS` place,
 
 In fact, this implies that the requirement for the entry and exit segments to be able to host at most one car at a time, is provably enforced by the Petri net.
 ### Can you add a single place/transition/arc to the model that changes these invariants (for better or worse)? Your new model does not have to conform to the requirements.
+One can add an arc from a transition to a place in the P-variant that would generate an extra token, which would result in it not being a P-variant anymore. For example, adding an arc from `ENTER_CENTER_T` to `BEGIN_INPUT_CHECK` would make the clock no longer a P-invariant. 
+
 
 ## 4. Use queries in TAPAAL to analyze the following aspects of each system and compare them:
 ### Boundedness
+### Deadlock
+### Liveness
+### Fairness
+### Safety
