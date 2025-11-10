@@ -6,6 +6,26 @@
 
 # Intersection
 
+## 1. Petri Net Model
+
+### 1.1 Entry and exits
+
+For each direction we created the following component:
+![](./images/intersection_direction_component.png)
+
+
+### 1.2 Clock
+After this we implemented the clock:
+![](./images/intersection_clk1.png)
+![](./images/intersection_clk2.png)
+![](./images/intersection_clk3.png)
+![](./images/intersection_clk4.png)
+
+### 1.3 Fairness/Priority/Alternation
+
+For each direction we created the following component:
+![](./images/intersection_alter.png)
+
 # Roundabout
 ## 1. Petri Net Model
 ![roundabout](output/Roundabout.png)
