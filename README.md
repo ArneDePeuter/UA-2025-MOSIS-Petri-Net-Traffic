@@ -174,7 +174,7 @@ It would definitely produce an infinite reachability graph because:
 2. The amount of cars that may arrive at the input in one tick is unbounded, which means we can keep firing the `[DIRECTION]_ARRIVE` transition for any direction infinitely.
 
 ### Can you add/remove one/multiple place(s)/transition(s)/arc(s) such that the reachability graph becomes finite if it was infinite (or vice-versa)?
-In order to produce a finite reachability graph, a representative variant of the model was created by restricting the amount of cars that can arrive at the input in one tick to just one as well as the number of the ticks possible.  This was done by using an inhibitor arc on the transition of start phase as well as inhibitor arcs for each `*_ARRIVE` transition.
+In order to produce a finite reachability graph, a representative variant of the model was created by restricting the amount of cars that can arrive at one input in one tick to a constant `CARS_ARRIVAL_MAX` as well as the number of the ticks possible to `LAST_TICK`.  This was done by using an inhibitor arc on the transition of start phase as well as inhibitor arcs for each `*_ARRIVE` transition.
 
 Doing only this produced reachability graphs that were finite but extremely large (~5000 nodes for 3 ticks) and thus unreadable. This was because the order in which cars could arrive at the input was nondeterministic. Therefore, we made it deterministic by turning the one phase `CARS_ARRIVE` into 4 phases `CARS_ARRIVE_[DIRECTION]`.
 
@@ -216,7 +216,59 @@ One can add an arc from a transition to a place in the P-variant that would gene
 
 ## 4. Use queries in TAPAAL to analyze the following aspects of each system and compare them:
 ### Boundedness
-### Deadlock
+#### You may use the "Check Boundedness" feature in the Query modal to analyze the model's boundedness.
+The original Petri net is by definition unbounded because of the `[DIRECTION]_INPUT` places and `TICKS` that are unbounded. 
+
+On the other hand, the representative variant where we have restricted these places, is bounded. One can confirm this with the `Check boundedness` feature. The following is a table showing the amount of extra tokens needed for the corresponding number of allowed ticks (initial #tokens = 9, `CARS_ARRIVAL_MAX`=1):
+
+| Ticks | Extra # tokens | Boundedness |
+|-------|----------------|-------------|
+| 1     | 5              | 14          |
+| 2     | 6              | 15          |
+| 3     | 11             | 20          |
+| 4     | 15             | 24          |
+| 5     | 20             | 29          |
+| 6     | 25             | 34          |
+
+The number of extra tokens needed makes sense. For instance, the extra 5 tokens for 1 tick of simulation are:
+* 1 token for `TICKS` place
+* 4 tokens representing 4 cars that arrived in first tick at the input
+
+Furthermore, one can also increase the `CARS_ARRIVAL_MAX` constant and see that it is still bounded. For instance, if there can be 4 ticks, 4 cars arriving in a single input and tick, then the Petri net is 32-bounded.
+
+We have checked for boundedness for a sufficient number of ticks, because at that point the cars are able to roam in the center as well as exit. Thus, it is safe to say as long the two places of discussion are bounded by finite constants, the Petri net itself will also be bounded.
+
+In fact, after thorough manual analysis of the boundedness of the Petri net, we have found the exact formula for $`n`$ when the net is n-bounded for any chosen `LAST_TICK` and `CARS_ARIVAL_MAX` constant. We can define the upper bound of the total number of tokens for $`\text{LAST_TICK}=t`$, and $`\text{CARS_ARRIVAL_MAX}=c`$, as:
+
+$`n(t)=\#\text{inputs}+\#\text{entry_cars}+\#\text{exit_cars}+\#\text{center_cars}`$
+$`+ \text{total_counter_values} + \text{phase}+\#\text{ticks}+\#\text{cars_served}-\text{car_in_exit}`$ 
+
+Now let's go over the values behind each variable:
+* $`\#\text{inputs} = 4c`$
+  * For each input buffer there can be max. $`c`$ tokens at a time
+* $`\#\text{entry_cars}=4`$
+  * We already know that it is a P-invariant that there is always a single token there for each of the four entry parts
+* $`\#\text{exit_cars}=4`$
+  * We already know that it is a P-invariant that there is always a single token there for each of the four exit parts
+* $`\#\text{center_cars}=4`$ if $`t\geq 3, 0`$  otherwise
+* $`\text{total_counter_values}=8`$ if $`t\geq 5, 4`$ if $`t\geq 4, 0`$ otherwise
+  * The total value of the counter cannot go past 2 for any car because of the loop additional constraint/semantic
+* $`\text{phase}=1`$
+  * This is one of the previous shown P-invariants
+* $`\#\text{ticks}=t`$
+* $`\#\text{cars_served}=4(t-5)`$  if $`t\geq 5, 0`$  otherwise
+* $`\text{car_in_exit}=1`$ if  $`t\geq 4, 0`$  otherwise
+  * This is important, because after all the four cars enter their roundabout segments (from t = 4), they are not able to move further and increment their counters, unless a single car chooses to enter an exit.
+
+The formula can be simplified into the following, and verified for any of the table entries:
+
+$`\#\text{center_cars}+\text{total_counter_values}+\#\text{cars_served}`$
+$`+4c+t+9-\text{car_in_exit}`$
+
+#### Is the result what you expected? Why (not)?
+It is definitely what was expected, the only sources of infinite tokens is the clock and the arriving cars. Restricting the two bounds the Petri net as already discussed.
+#### Use one or multiple queries to check the boundedness of your net.
+
 ### Liveness
 ### Fairness
 ### Safety
