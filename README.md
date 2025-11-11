@@ -303,4 +303,4 @@ It is not possible that cars can crash, i.e a segment containing more than one t
 ##### Can you find an acceptable initial marking such that there is a collision?
 Yes, an example of this can be found in `/petri_net/roundabout_initialmarking_collision.tapn`, where two cars collide in `CENTER_NE` at the first tick. However this can never be reproduced in the original or representative Petri net.
 ##### Can you find a way to add/remove one transition/place/arc such that there is a possibility for crashes?
-Yes, removing the inhibitor arcs between `CENTER_[DIRECTION]` and `TO_[DIRECTION]` allow for cars to collide with each other on the roundabout segments. Such a Petri net can be found in `/petri_nets/roundabout_cancrash.tapn`.
+Yes, removing the inhibitor arcs between `CENTER_[DIRECTION]` and `TO_[DIRECTION]` allow for cars to collide with each other on the roundabout segments. Such a Petri net can be found in `/petri_nets/roundabout_cancrash.tapn`. A trace found in `/traces/roundabout_collision.trc` shows how in that Petri net, two cars enter the roundabout from different directions and then the northern one crashes with the western one.
