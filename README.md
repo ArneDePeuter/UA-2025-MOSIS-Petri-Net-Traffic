@@ -243,7 +243,7 @@ In fact, after thorough manual analysis of the boundedness of the Petri net, we 
 $`n(t)=\#\text{inputs}+\#\text{entry_cars}+\#\text{exit_cars}+\#\text{center_cars}`$
 $`+ \text{total_counter_values} + \text{phase}+\#\text{ticks}+\#\text{cars_served}-\text{car_in_exit}`$ 
 
-Now let's go over the values behind each variable:
+Now let's go over the upper bounds behind each variable:
 * $`\#\text{inputs} = 4c`$
   * For each input buffer there can be max. $`c`$ tokens at a time
 * $`\#\text{entry_cars}=4`$
@@ -254,7 +254,7 @@ Now let's go over the values behind each variable:
 * $`\text{total_counter_values}=8`$ if $`t\geq 5, 4`$ if $`t\geq 4, 0`$ otherwise
   * The total value of the counter cannot go past 2 for any car because of the loop additional constraint/semantic
 * $`\text{phase}=1`$
-  * This is one of the previous shown P-invariants
+  * This is one of the previously shown P-invariants
 * $`\#\text{ticks}=t`$
 * $`\#\text{cars_served}=4(t-5)`$  if $`t\geq 5, 0`$  otherwise
 * $`\text{car_in_exit}=1`$ if  $`t\geq 4, 0`$  otherwise
@@ -268,7 +268,35 @@ $`+4c+t+9-\text{car_in_exit}`$
 #### Is the result what you expected? Why (not)?
 It is definitely what was expected, the only sources of infinite tokens is the clock and the arriving cars. Restricting the two bounds the Petri net as already discussed.
 #### Use one or multiple queries to check the boundedness of your net.
+To prove further our derived equation for boundedness, we shall use queries to verify that the variables that are not part of the P-invariants, are also bounded:
+[TODO]
+### Deadlock
+#### Use a query to find whether or not there is a deadlock in your net.
+The following query checks whether there exists a path that eventually causes deadlock:
+$`\exists \lozenge \text{deadlock}`$, or `EF deadlock`
 
+#### If there is a deadlock, describe how you can modify your net to make it deadlock-free.
+For the modified Petri net that produces a finite reachability graph, there is only a deadlock at the end of the last tick. In fact, every path in the net leads to an eventual deadlock at the end of the last tick. We can actually check this with this query: $`\forall \lozenge \text{deadlock}`$, or `AF deadlock` which will say that the property is satisfied.
+#### Can you identify this deadlock in the Reachablity/Coverability graph?
+[TODO]
+#### If there is no deadlock, describe why there is no deadlock. 
+Running the query on the original Petri net will never finish because it cannot find a path that causes deadlock, since the ticks are unbounded. 
+
+The reason there is no deadlock is because the entire roundabout works like a queue. First, it clears the exit. Then it proceeds with the center. Lastly, it clears the entry segment and then allows the input buffer to enter the entry. 
 ### Liveness
+#### Pick interesting transitions in your net and determine their liveness using queries.
+#### Can you add a single place/transition/arc to alter this result?
 ### Fairness
+#### Argue convincingly that you've implemented fairness.
+Fairness, as defined in the assignment (cars can move max 1 step in every tick), is successfully implemented. For the model to not be fair, there needs to be an instance where a car moves more than a single step in one clock tick.
+
+Verifying this fully with a query is very difficult not only because it would take significant searching of paths but also formulating the query itself would be very time-consuming. We will therefore explain how a car cannot possibly move more than once times in a single clock tick.
+
+Let's start with the fact that it is a known P-invariant that the entire clock always has a single token in total. We also know that each phase place does a distinct action of its own. The phases themselves are ordered from the end to the beginning, meaning we will first clear the exits, then let cars enter exits, clear the center, then the entries, and finally the inputs. 
+
+Knowing this, for a car to move more than once in a single tick for the deterministic phases (clearing inputs, entries, exits), say, a car goes from the input to the entry, then to the center in one tick, a second token needs to be created in the clock. However, we know this isn't true because of the P-invariant, which proves that the deterministic phases never happen more than once.
+
+The nondeterministic phases, namely when cars are given the choice to move around the center or from the center to the exit, also happen at most once. The movement around the center is enforced using `CENTER_[DIRECTION]_CONTROL` places. Whenever car moves further there, the `TO_[DIRECTION]` transition is fired, which transfers the token that represents the car to the next segment but also generates a single token to its corresponding control place. This control place blocks the next `TO_[DIRECTION]` transition from being fired by being connected to it with an inhibitor arc. As for entering the exits, this phase happens before `PROCEED_CENTER` phase, and knowing the P-invariant we know that a car won't move in the center and then to an exit in a single tick.
 ### Safety
+#### Can two cars crash?
+#### Provide a trace in which the cars do crash.
