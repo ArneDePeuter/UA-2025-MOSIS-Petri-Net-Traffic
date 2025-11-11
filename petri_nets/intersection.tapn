@@ -741,30 +741,30 @@
     </place>
   </net>
   <net active="true" id="North" type="P/T net">
-    <labels border="true" height="68" positionX="15" positionY="630" width="101">A car can arrive only if we are in the Cars Arriving phase</labels>
-    <labels border="true" height="68" positionX="135" positionY="630" width="101">N input symbolizes the input queue
+    <labels border="true" height="69" positionX="15" positionY="630" width="102">A car can arrive only if we are in the Cars Arriving phase</labels>
+    <labels border="true" height="69" positionX="135" positionY="630" width="102">N input symbolizes the input queue
 </labels>
-    <labels border="true" height="118" positionX="270" positionY="630" width="281">A car can enter the entry roadsegment only if
+    <labels border="true" height="119" positionX="270" positionY="630" width="282">A car can enter the entry roadsegment only if
 - the phase is entry roadsegment
 - there is a place in the slack
 This ensures boundedness of the entry roadsegment
 </labels>
-    <labels border="true" height="164" positionX="840" positionY="630" width="341">A car can leave the entry roadsegment only if:
+    <labels border="true" height="165" positionX="840" positionY="630" width="342">A car can leave the entry roadsegment only if:
 - there is a place in can go
 - there is a place in the center slack
 Ensuring boundedness of the center
 
 If a car leaves the entry roadsegment, it puts a mark in Came from
 This so the car cannot leave the direction it initally came from</labels>
-    <labels border="true" height="85" positionX="510" positionY="330" width="101">The came from also needs to get reset, to keep state consistency
+    <labels border="true" height="86" positionX="510" positionY="330" width="102">The came from also needs to get reset, to keep state consistency
 </labels>
-    <labels border="true" height="97" positionX="870" positionY="60" width="281">A car can leave the center if:
+    <labels border="true" height="98" positionX="870" positionY="60" width="282">A car can leave the center if:
 - we are in the clear center phase
 - we didnt come from this specific direction
 - there is a mark in the center
 </labels>
-    <labels border="true" height="68" positionX="510" positionY="90" width="101">The exit roadsegment is also bounded with a slack</labels>
-    <labels border="true" height="97" positionX="0" positionY="60" width="221">There is a counter for the output and the total cars served
+    <labels border="true" height="69" positionX="510" positionY="90" width="102">The exit roadsegment is also bounded with a slack</labels>
+    <labels border="true" height="98" positionX="0" positionY="60" width="222">There is a counter for the output and the total cars served
 A car can only leave the exit roadsegment if we are in the clear exit roadsgements phase</labels>
     <place displayName="true" id="N_Exit_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Exit_Roadsegment" nameOffsetX="67" nameOffsetY="1" positionX="540" positionY="195">
       <type>
@@ -4080,35 +4080,35 @@ A car can only leave the exit roadsegment if we are in the clear exit roadsgemen
     </place>
   </net>
   <net active="true" id="Clock" type="P/T net">
-    <labels border="true" height="87" positionX="210" positionY="210" width="193">The clock goes backwards in time:
+    <labels border="true" height="88" positionX="210" positionY="210" width="194">The clock goes backwards in time:
 first clearing
 then filling up
 
 This is for better state progression</labels>
-    <labels border="true" height="51" positionX="180" positionY="12" width="101">We keep a ticks counter
+    <labels border="true" height="52" positionX="180" positionY="15" width="102">We keep a ticks counter
 </labels>
-    <labels border="true" height="102" positionX="756" positionY="148" width="154">First we want to clear all the exit roadsegments
+    <labels border="true" height="103" positionX="750" positionY="150" width="155">First we want to clear all the exit roadsegments
 We can only continue if all the exit roadsegments are clear
 </labels>
-    <labels border="true" height="85" positionX="839" positionY="499" width="101">Then we want to clear the center
+    <labels border="true" height="86" positionX="840" positionY="495" width="102">Then we want to clear the center
 We can only continue once the center is clear</labels>
-    <labels border="true" height="124" positionX="223" positionY="676" width="237">Then we want to reset all the came froms because we just ensured that the center was cleared
+    <labels border="true" height="125" positionX="225" positionY="675" width="238">Then we want to reset all the came froms because we just ensured that the center was cleared
 Thus we can reset this state.
 
 We can only continue once all the came from states are cleared</labels>
-    <labels border="true" height="36" positionX="313" positionY="896" width="187">Now we can enter the center
+    <labels border="true" height="37" positionX="315" positionY="900" width="188">Now we can enter the center
 </labels>
-    <labels border="true" height="104" positionX="257" positionY="1013" width="214">Once we entered the center we have to make sure that all the 
+    <labels border="true" height="105" positionX="255" positionY="1020" width="215">Once we entered the center we have to make sure that all the 
 entry roadsegmetns are filled if there is any at the input
 We do this by going over each direction with a special construct</labels>
-    <labels border="true" height="190" positionX="187" positionY="1288" width="258">We enable the enter of the entry for each direction
+    <labels border="true" height="191" positionX="195" positionY="1290" width="259">We enable the enter of the entry for each direction
 Now there are 2 possiblities
 - input is empty
 - input is not empty
 
 If the input is empty, then the input and the roadsegment will always be empty
 If the input is not empty, or if there is already some car inside the entry then at some point the entry is non-empty</labels>
-    <labels border="true" height="103" positionX="320" positionY="2042" width="199">Finally cars are enabled for arrival, undeterministicly this will stop
+    <labels border="true" height="104" positionX="315" positionY="2040" width="200">Finally cars are enabled for arrival, undeterministicly this will stop
 because there are at this time 5 possible transitions
  arrive N, E, S, W or stop arrival
 </labels>
@@ -4440,7 +4440,7 @@ because there are at this time 5 possible transitions
       </type>
     </place>
     <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_CAME_FROMS_CLEAR" infiniteServer="false" name="MTICK_CAME_FROMS_CLEAR" nameOffsetX="-5" nameOffsetY="21" player="0" positionX="645" positionY="780" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_CENTER_CLEAR" infiniteServer="false" name="MTICK_CENTER_CLEAR" nameOffsetX="-4" nameOffsetY="12" player="0" positionX="646" positionY="569" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_CENTER_CLEAR" infiniteServer="false" name="MTICK_CENTER_CLEAR" nameOffsetX="-4" nameOffsetY="12" player="0" positionX="645" positionY="570" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_ALL_EXITS_CLEAR" infiniteServer="false" name="MTICK_ALL_EXITS_CLEAR" nameOffsetX="-2" nameOffsetY="16" player="0" positionX="645" positionY="360" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_Could_Enter_N_Entry_Roadsegment" infiniteServer="false" name="MTICK_Could_Enter_N_Entry_Roadsegment" nameOffsetX="4" nameOffsetY="11" player="0" positionX="600" positionY="1275" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="MTICK_Couldnt_Enter_N_Entry_Roadsegment" infiniteServer="false" name="MTICK_Couldnt_Enter_N_Entry_Roadsegment" nameOffsetX="275" nameOffsetY="10" player="0" positionX="690" positionY="1275" priority="0" urgent="false" value="1.0" weight="1.0"/>
@@ -4507,7 +4507,7 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="599"/>
+      <arcpath arcPointType="false" id="0" xCoord="660" yCoord="600"/>
       <arcpath arcPointType="false" id="1" xCoord="660" yCoord="690"/>
     </arc>
     <arc id="A3" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Clear_Center" target="MTICK_CENTER_CLEAR" type="timed" weight="1">
@@ -4527,7 +4527,7 @@ because there are at this time 5 possible transitions
         </structure>
       </hlinscription>
       <arcpath arcPointType="false" id="0" xCoord="660" yCoord="510"/>
-      <arcpath arcPointType="false" id="1" xCoord="661" yCoord="569"/>
+      <arcpath arcPointType="false" id="1" xCoord="660" yCoord="570"/>
     </arc>
     <arc id="A2" inscription="1" nameOffsetX="0" nameOffsetY="0" source="MTICK_ALL_EXITS_CLEAR" target="PHASE_Clear_Center" type="normal" weight="1">
       <hlinscription>
@@ -4569,15 +4569,15 @@ because there are at this time 5 possible transitions
     </arc>
     <arc id="I6" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="306"/>
-      <arcpath arcPointType="false" id="1" xCoord="666" yCoord="367"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="366"/>
     </arc>
     <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="MTICK_CENTER_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="780" yCoord="585"/>
-      <arcpath arcPointType="false" id="1" xCoord="666" yCoord="584"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="585"/>
     </arc>
     <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_N" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="811" yCoord="726"/>
-      <arcpath arcPointType="false" id="1" xCoord="666" yCoord="787"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="786"/>
     </arc>
     <arc id="A21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_N_Entry_Roadsegment" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="timed" weight="1">
       <hlinscription>
@@ -4633,8 +4633,8 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1236"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1285"/>
+      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="1237"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1295"/>
     </arc>
     <arc id="A26" inscription="1" nameOffsetX="0" nameOffsetY="0" source="MTICK_Could_Enter_N_Entry_Roadsegment" target="N_Entry_Roadsegment" type="normal" weight="1">
       <hlinscription>
@@ -4652,20 +4652,20 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1295"/>
-      <arcpath arcPointType="false" id="1" xCoord="737" yCoord="1237"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1285"/>
+      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1236"/>
     </arc>
     <arc id="I13" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="742" yCoord="1243"/>
+      <arcpath arcPointType="false" id="0" xCoord="741" yCoord="1242"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1285"/>
     </arc>
     <arc id="I14" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Input" target="MTICK_Couldnt_Enter_N_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="752" yCoord="1314"/>
+      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1314"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1295"/>
     </arc>
     <arc id="I15" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="810" yCoord="348"/>
-      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="373"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="372"/>
     </arc>
     <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Exit_Roadsegment" target="MTICK_ALL_EXITS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="810" yCoord="403"/>
@@ -4677,7 +4677,7 @@ because there are at this time 5 possible transitions
     </arc>
     <arc id="I18" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_E" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="810" yCoord="768"/>
-      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="793"/>
+      <arcpath arcPointType="false" id="1" xCoord="665" yCoord="792"/>
     </arc>
     <arc id="I19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Came_From_S" target="MTICK_CAME_FROMS_CLEAR" type="tapnInhibitor" weight="1">
       <arcpath arcPointType="false" id="0" xCoord="810" yCoord="823"/>
@@ -4741,8 +4741,8 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1520"/>
-      <arcpath arcPointType="false" id="1" xCoord="737" yCoord="1462"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1510"/>
+      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1461"/>
     </arc>
     <arc id="A38" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="MTICK_Could_Enter_E_Entry_Roadsegment" type="timed" weight="1">
       <hlinscription>
@@ -4760,15 +4760,15 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1461"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1510"/>
+      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="1462"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1520"/>
     </arc>
     <arc id="I25" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="742" yCoord="1468"/>
+      <arcpath arcPointType="false" id="0" xCoord="741" yCoord="1467"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1510"/>
     </arc>
     <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Input" target="MTICK_Couldnt_Enter_E_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="752" yCoord="1539"/>
+      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1539"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1520"/>
     </arc>
     <arc id="A41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_E_Entry_Roadsegment" target="MTICK_Could_Enter_E_Entry_Roadsegment" type="timed" weight="1">
@@ -5004,8 +5004,8 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1730"/>
-      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1685"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1720"/>
+      <arcpath arcPointType="false" id="1" xCoord="736" yCoord="1684"/>
     </arc>
     <arc id="A58" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="MTICK_Could_Enter_S_Entry_Roadsegment" type="timed" weight="1">
       <hlinscription>
@@ -5023,15 +5023,15 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1684"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1720"/>
+      <arcpath arcPointType="false" id="0" xCoord="736" yCoord="1685"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1730"/>
     </arc>
     <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="MTICK_Couldnt_Enter_S_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="739" yCoord="1691"/>
+      <arcpath arcPointType="false" id="0" xCoord="740" yCoord="1691"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1720"/>
     </arc>
     <arc id="I43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="MTICK_Couldnt_Enter_W_Entry_Roadsegment" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="754" yCoord="1886"/>
+      <arcpath arcPointType="false" id="0" xCoord="755" yCoord="1886"/>
       <arcpath arcPointType="false" id="1" xCoord="710" yCoord="1930"/>
     </arc>
     <arc id="A61" inscription="1" nameOffsetX="0" nameOffsetY="0" source="MTICK_Could_Enter_W_Entry_Roadsegment" target="W_Entry_Roadsegment" type="normal" weight="1">
@@ -5050,8 +5050,8 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1940"/>
-      <arcpath arcPointType="false" id="1" xCoord="752" yCoord="1881"/>
+      <arcpath arcPointType="false" id="0" xCoord="620" yCoord="1930"/>
+      <arcpath arcPointType="false" id="1" xCoord="751" yCoord="1880"/>
     </arc>
     <arc id="A62" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="MTICK_Could_Enter_W_Entry_Roadsegment" type="timed" weight="1">
       <hlinscription>
@@ -5069,8 +5069,8 @@ because there are at this time 5 possible transitions
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1880"/>
-      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1930"/>
+      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="1881"/>
+      <arcpath arcPointType="false" id="1" xCoord="620" yCoord="1940"/>
     </arc>
     <arc id="A60" inscription="1" nameOffsetX="0" nameOffsetY="0" source="TICK" target="PHASE_Clear_Exit_Roadsegments" type="normal" weight="1">
       <hlinscription>
@@ -5229,24 +5229,25 @@ because there are at this time 5 possible transitions
     </arc>
   </net>
   <net active="true" id="NPriority" type="P/T net">
-    <labels border="true" height="391" positionX="871" positionY="30" width="549">When the system enters the enter Center phase, we update the priority, we move into the priority path, the next direction in line receives priority, and the "Can Go" signal becomes active.
+    <labels border="true" height="408" positionX="960" positionY="30" width="550">When the systems enters the PHASE "enter center" the priority is passed on, this is will only be used at the next tick
 
-Two outcomes are possible:
-1. The prioritized direction is able to move.
-   In this case, we clear all other "Can Go" signals and continue to the next clock phase.
-2. The prioritized direction is not able to move.
-   In that case, we activate the "Can Go" signals for the remaining directions.
+The can go gets set for this prioritzed direction, also the "Prio_Path" gets set to distinguish different exec paths.
 
-For each direction that now has an active "Can Go" signal:
+Now there are 2 options:
+1. The prioritized direction can take the prio. Good we can move on to next phase.
+2. The prioritized direction cant take the prio. Now all remaining directions get their Can_Go set.
 
-- If that direction can move, we follow the same behavior as above: we clear all "Can Go" signals and proceed.
-- If that direction cannot move, and it is not the prioritized direction, it clears its own "Can Go" signal.
+All the other remaining directions will come in the similar petri net but now where the prio path flag is not set. Because they are in the undeterminisitic general path.
+At random, if anyone can at least enter, someone can occupy the center.
 
-If eventually all directions clear their own "Can Go" signals, it means none of them are able to move. At that point, the general path is considered completed, and we conclude that entering the Center is not possible at this moment.
+If a certain direction in the general path takes the center. This will enable a transition. This will clear all the remaining canGos.
+If a certain direction cant take the center. Its canGo will also get cleared.
 
+If all canGos are clear which the prio direction just set. The general path is done. And we can move on to the next phase.
 
-This means we allow prioritization and alternation. If the prioritized direction cannot enter the center, the other directions may enter the center non-deterministicly.</labels>
-    <place displayName="true" id="N_Prio" initialMarking="1" inscription="&lt; inf" invariant="&lt; inf" name="N_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="285" positionY="150">
+In summary:
+We first try the prioritized direction. If it cannot enter, the remaining directions are allowed to compete non-deterministically. If none succeed, we still move on.</labels>
+    <place displayName="true" id="N_Prio" initialMarking="1" inscription="&lt; inf" invariant="&lt; inf" name="N_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="375" positionY="150">
       <type>
         <text>dot</text>
         <structure>
@@ -5273,7 +5274,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="-11" nameOffsetY="15" positionX="405" positionY="210">
+    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="1" nameOffsetY="-7" positionX="420" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -5281,7 +5282,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="285" positionY="75">
+    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="375" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -5289,7 +5290,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="210" positionY="465">
+    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="120" positionY="690">
       <type>
         <text>dot</text>
         <structure>
@@ -5297,7 +5298,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="210" positionY="210">
+    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="255" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -5305,7 +5306,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="555" positionY="285">
+    <place displayName="true" id="N_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="675" positionY="420">
       <type>
         <text>dot</text>
         <structure>
@@ -5313,7 +5314,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="660" positionY="390">
+    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="-1" nameOffsetY="10" positionX="795" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -5321,7 +5322,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="46" nameOffsetY="51" positionX="735" positionY="390">
+    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="-1" nameOffsetY="22" positionX="885" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -5329,7 +5330,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="810" positionY="390">
+    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="-2" nameOffsetY="17" positionX="975" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -5337,7 +5338,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_Prio_Path" initialMarking="0" invariant="&lt; inf" name="N_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="510" positionY="165">
+    <place displayName="true" id="N_Prio_Path" initialMarking="0" invariant="&lt; inf" name="N_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="600" positionY="165">
       <type>
         <text>dot</text>
         <structure>
@@ -5345,7 +5346,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_General" initialMarking="0" invariant="&lt; inf" name="N_General" nameOffsetX="39" nameOffsetY="1" positionX="585" positionY="390">
+    <place displayName="true" id="N_General" initialMarking="0" invariant="&lt; inf" name="N_General" nameOffsetX="-10" nameOffsetY="17" positionX="705" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -5353,7 +5354,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="210" positionY="330">
+    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="345" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -5361,7 +5362,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Prio" nameOffsetX="0" nameOffsetY="0" positionX="510" positionY="75">
+    <place displayName="true" id="E_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Prio" nameOffsetX="0" nameOffsetY="0" positionX="600" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -5369,15 +5370,15 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_N" infiniteServer="false" name="Update_Prio_N" nameOffsetX="43" nameOffsetY="1" player="0" positionX="405" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Can_Go_taken" infiniteServer="false" name="Can_Go_taken" nameOffsetX="111" nameOffsetY="25" player="0" positionX="210" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_Cant_Take_Prio" infiniteServer="false" name="N_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="735" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_Cant_Take_General" infiniteServer="false" name="N_Cant_Take_General" nameOffsetX="81" nameOffsetY="54" player="0" positionX="405" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_General_Path_Done" infiniteServer="false" name="N_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="405" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="All_Clear" infiniteServer="false" name="All_Clear" nameOffsetX="3" nameOffsetY="22" player="0" positionX="210" positionY="390" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="5" nameOffsetY="17" player="0" positionX="630" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="17" nameOffsetY="18" player="0" positionX="735" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="6" nameOffsetY="17" player="0" positionX="855" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_N" infiniteServer="false" name="Update_Prio_N" nameOffsetX="43" nameOffsetY="1" player="0" positionX="495" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="General_taken" infiniteServer="false" name="General_taken" nameOffsetX="0" nameOffsetY="21" player="0" positionX="345" positionY="480" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_Cant_Take_Prio" infiniteServer="false" name="N_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="855" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_Cant_Take_General" infiniteServer="false" name="N_Cant_Take_General" nameOffsetX="82" nameOffsetY="43" player="0" positionX="525" positionY="375" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="N_General_Path_Done" infiniteServer="false" name="N_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="495" positionY="690" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="53" nameOffsetY="44" player="0" positionX="795" positionY="630" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="53" nameOffsetY="47" player="0" positionX="885" positionY="600" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="63" nameOffsetY="46" player="0" positionX="975" positionY="570" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Took_Prio" infiniteServer="false" name="Took_Prio" nameOffsetX="0" nameOffsetY="16" player="0" positionX="120" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio" target="Update_Prio_N" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
@@ -5394,8 +5395,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="161"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5413,8 +5414,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
+      <arcpath arcPointType="false" id="0" xCoord="510" yCoord="140"/>
+      <arcpath arcPointType="false" id="1" xCoord="445" yCoord="214"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_N" type="timed" weight="1">
       <hlinscription>
@@ -5432,10 +5433,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="96"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="96"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
-    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -5451,8 +5452,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="406" yCoord="230"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="431" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="N_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -5470,10 +5471,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="745" yCoord="296"/>
+      <arcpath arcPointType="false" id="0" xCoord="449" yCoord="231"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="416"/>
     </arc>
-    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -5489,10 +5490,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="225" yCoord="240"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="275" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
-    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
+    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Center" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -5508,16 +5509,16 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="225" yCoord="285"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="275" yCoord="239"/>
     </arc>
     <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="227"/>
-      <arcpath arcPointType="false" id="1" xCoord="745" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="230"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="421"/>
     </arc>
     <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="585" yCoord="300"/>
-      <arcpath arcPointType="false" id="1" xCoord="745" yCoord="304"/>
+      <arcpath arcPointType="false" id="0" xCoord="705" yCoord="434"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="426"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5535,8 +5536,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="744" yCoord="312"/>
-      <arcpath arcPointType="false" id="1" xCoord="684" yCoord="393"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="513"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5554,8 +5555,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="750" yCoord="315"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="511"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -5573,8 +5574,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="755" yCoord="300"/>
-      <arcpath arcPointType="false" id="1" xCoord="817" yCoord="393"/>
+      <arcpath arcPointType="false" id="0" xCoord="875" yCoord="420"/>
+      <arcpath arcPointType="false" id="1" xCoord="979" yCoord="515"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="N_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -5592,8 +5593,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="135"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="173"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="173"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="N_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -5611,8 +5612,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="538" yCoord="187"/>
-      <arcpath arcPointType="false" id="1" xCoord="745" yCoord="292"/>
+      <arcpath arcPointType="false" id="0" xCoord="626" yCoord="190"/>
+      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="411"/>
     </arc>
     <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_Cant_Take_Prio" target="N_General" type="normal" weight="1">
       <hlinscription>
@@ -5630,8 +5631,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="745" yCoord="308"/>
-      <arcpath arcPointType="false" id="1" xCoord="612" yCoord="397"/>
+      <arcpath arcPointType="false" id="0" xCoord="864" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="733" yCoord="517"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="N_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -5649,16 +5650,16 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="420" yCoord="240"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="443" yCoord="238"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="386"/>
     </arc>
     <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="555" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="305"/>
+      <arcpath arcPointType="false" id="0" xCoord="676" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="545" yCoord="390"/>
     </arc>
     <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="239" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="415" yCoord="301"/>
+      <arcpath arcPointType="false" id="0" xCoord="283" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="396"/>
     </arc>
     <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_General" target="N_General_Path_Done" type="timed" weight="1">
       <hlinscription>
@@ -5676,8 +5677,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="586" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="471"/>
+      <arcpath arcPointType="false" id="0" xCoord="708" yCoord="535"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="696"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="N_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -5695,22 +5696,22 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="415" yCoord="481"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="505" yCoord="706"/>
+      <arcpath arcPointType="false" id="1" xCoord="150" yCoord="705"/>
     </arc>
     <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="477"/>
+      <arcpath arcPointType="false" id="0" xCoord="797" yCoord="533"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="702"/>
     </arc>
     <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="735" yCoord="408"/>
-      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="483"/>
+      <arcpath arcPointType="false" id="0" xCoord="886" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="708"/>
     </arc>
     <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="N_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="408"/>
-      <arcpath arcPointType="false" id="1" xCoord="424" yCoord="489"/>
+      <arcpath arcPointType="false" id="0" xCoord="976" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="514" yCoord="714"/>
     </arc>
-    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -5726,58 +5727,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="225" yCoord="315"/>
-      <arcpath arcPointType="false" id="1" xCoord="221" yCoord="331"/>
-    </arc>
-    <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="225" yCoord="360"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
-    </arc>
-    <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="225" yCoord="420"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
-    </arc>
-    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="660" yCoord="405"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="411"/>
-    </arc>
-    <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="735" yCoord="405"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="404"/>
-    </arc>
-    <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="405"/>
-      <arcpath arcPointType="false" id="1" xCoord="230" yCoord="397"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="585"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5795,8 +5746,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="668" yCoord="418"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="630"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5814,8 +5765,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="750" yCoord="420"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="900" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="900" yCoord="600"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5833,8 +5784,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="833" yCoord="418"/>
-      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="475"/>
+      <arcpath arcPointType="false" id="0" xCoord="990" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="990" yCoord="570"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5852,8 +5803,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="239" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="640" yCoord="486"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="601"/>
+      <arcpath arcPointType="false" id="1" xCoord="805" yCoord="641"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5871,8 +5822,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="640" yCoord="476"/>
-      <arcpath arcPointType="false" id="1" xCoord="239" yCoord="349"/>
+      <arcpath arcPointType="false" id="0" xCoord="805" yCoord="651"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="602"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5890,8 +5841,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="239" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="745" yCoord="486"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="611"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5909,8 +5860,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="745" yCoord="476"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="349"/>
+      <arcpath arcPointType="false" id="0" xCoord="895" yCoord="621"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="601"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -5928,8 +5879,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="348"/>
-      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="489"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="985" yCoord="591"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -5947,8 +5898,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="865" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="348"/>
+      <arcpath arcPointType="false" id="0" xCoord="985" yCoord="581"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Prio" type="normal" weight="1">
       <hlinscription>
@@ -5966,16 +5917,123 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="435" yCoord="135"/>
-      <arcpath arcPointType="false" id="1" xCoord="512" yCoord="97"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="97"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="N_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="515" yCoord="191"/>
-      <arcpath arcPointType="false" id="1" xCoord="425" yCoord="295"/>
+      <arcpath arcPointType="false" id="0" xCoord="610" yCoord="194"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="375"/>
+    </arc>
+    <arc id="I35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="606" yCoord="192"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="490"/>
+    </arc>
+    <arc id="A42" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="Center" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="140" yCoord="415"/>
+      <arcpath arcPointType="false" id="1" xCoord="262" yCoord="237"/>
+    </arc>
+    <arc id="A43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="261" yCoord="237"/>
+      <arcpath arcPointType="false" id="1" xCoord="141" yCoord="410"/>
+    </arc>
+    <arc id="A44" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="422" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="420"/>
+    </arc>
+    <arc id="A45" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Prio_Path" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="602" yCoord="187"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="425"/>
+    </arc>
+    <arc id="A46" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="135" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="135" yCoord="690"/>
+    </arc>
+    <arc id="I41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="Took_Prio" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="139" yCoord="430"/>
+    </arc>
+    <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Entry_Roadsegment" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="438"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="500"/>
     </arc>
   </net>
   <net active="true" id="EPriority" type="P/T net">
-    <place displayName="true" id="E_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="285" positionY="150">
+    <place displayName="true" id="E_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="375" positionY="150">
       <type>
         <text>dot</text>
         <structure>
@@ -5983,7 +6041,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="-11" nameOffsetY="15" positionX="405" positionY="210">
+    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="1" nameOffsetY="-7" positionX="420" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -5991,7 +6049,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="285" positionY="75">
+    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="375" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -5999,7 +6057,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="210" positionY="465">
+    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="120" positionY="690">
       <type>
         <text>dot</text>
         <structure>
@@ -6007,7 +6065,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="210" positionY="210">
+    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="255" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -6015,7 +6073,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="555" positionY="285">
+    <place displayName="true" id="E_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="675" positionY="420">
       <type>
         <text>dot</text>
         <structure>
@@ -6042,7 +6100,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="660" positionY="390">
+    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="-1" nameOffsetY="10" positionX="795" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6050,7 +6108,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="46" nameOffsetY="51" positionX="735" positionY="390">
+    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="-1" nameOffsetY="22" positionX="885" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6058,7 +6116,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="810" positionY="390">
+    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="-2" nameOffsetY="17" positionX="975" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6066,7 +6124,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_Prio_Path" initialMarking="0" invariant="&lt; inf" name="E_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="510" positionY="165">
+    <place displayName="true" id="E_Prio_Path" initialMarking="0" invariant="&lt; inf" name="E_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="600" positionY="165">
       <type>
         <text>dot</text>
         <structure>
@@ -6074,7 +6132,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="E_General" initialMarking="0" invariant="&lt; inf" name="E_General" nameOffsetX="39" nameOffsetY="1" positionX="585" positionY="390">
+    <place displayName="true" id="N_General" initialMarking="0" invariant="&lt; inf" name="N_General" nameOffsetX="-10" nameOffsetY="17" positionX="705" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6082,7 +6140,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="210" positionY="330">
+    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="345" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -6090,7 +6148,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Prio" nameOffsetX="0" nameOffsetY="0" positionX="510" positionY="75">
+    <place displayName="true" id="S_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Prio" nameOffsetX="0" nameOffsetY="0" positionX="600" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -6098,16 +6156,16 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_N" infiniteServer="false" name="Update_Prio_N" nameOffsetX="43" nameOffsetY="1" player="0" positionX="405" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Can_Go_taken" infiniteServer="false" name="Can_Go_taken" nameOffsetX="111" nameOffsetY="25" player="0" positionX="210" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_Cant_Take_Prio" infiniteServer="false" name="E_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="735" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_Cant_Take_General" infiniteServer="false" name="E_Cant_Take_General" nameOffsetX="81" nameOffsetY="54" player="0" positionX="405" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_General_Path_Done" infiniteServer="false" name="E_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="405" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="All_Clear" infiniteServer="false" name="All_Clear" nameOffsetX="3" nameOffsetY="22" player="0" positionX="210" positionY="390" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="5" nameOffsetY="17" player="0" positionX="630" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="17" nameOffsetY="18" player="0" positionX="735" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="6" nameOffsetY="17" player="0" positionX="855" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio" target="Update_Prio_N" type="timed" weight="1">
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_E" infiniteServer="false" name="Update_Prio_E" nameOffsetX="43" nameOffsetY="1" player="0" positionX="495" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="General_taken" infiniteServer="false" name="General_taken" nameOffsetX="0" nameOffsetY="21" player="0" positionX="345" positionY="480" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_Cant_Take_Prio" infiniteServer="false" name="E_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="855" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_Cant_Take_General" infiniteServer="false" name="E_Cant_Take_General" nameOffsetX="82" nameOffsetY="43" player="0" positionX="525" positionY="375" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="E_General_Path_Done" infiniteServer="false" name="E_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="495" positionY="690" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="53" nameOffsetY="44" player="0" positionX="795" positionY="630" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="53" nameOffsetY="47" player="0" positionX="885" positionY="600" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="63" nameOffsetY="46" player="0" positionX="975" positionY="570" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Took_Prio" infiniteServer="false" name="Took_Prio" nameOffsetX="0" nameOffsetY="16" player="0" positionX="120" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio" target="Update_Prio_E" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6123,10 +6181,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="161"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
-    <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Can_Go" type="normal" weight="1">
+    <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_E" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6142,10 +6200,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
+      <arcpath arcPointType="false" id="0" xCoord="510" yCoord="140"/>
+      <arcpath arcPointType="false" id="1" xCoord="445" yCoord="214"/>
     </arc>
-    <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_N" type="timed" weight="1">
+    <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_E" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6161,10 +6219,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="96"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
-    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6180,8 +6238,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="431" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="E_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6199,10 +6257,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="449" yCoord="231"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="416"/>
     </arc>
-    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6218,10 +6276,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="275" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
-    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
+    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Center" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6237,16 +6295,16 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="275" yCoord="239"/>
     </arc>
     <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="230"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="421"/>
     </arc>
     <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="705" yCoord="434"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="426"/>
     </arc>
     <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6264,8 +6322,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="513"/>
     </arc>
     <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6283,8 +6341,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="511"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6302,10 +6360,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="875" yCoord="420"/>
+      <arcpath arcPointType="false" id="1" xCoord="979" yCoord="515"/>
     </arc>
-    <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="E_Prio_Path" type="normal" weight="1">
+    <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_E" target="E_Prio_Path" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6321,8 +6379,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="173"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="E_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6340,10 +6398,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="626" yCoord="190"/>
+      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="411"/>
     </arc>
-    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="E_General" type="normal" weight="1">
+    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_Cant_Take_Prio" target="N_General" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6359,8 +6417,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="405"/>
+      <arcpath arcPointType="false" id="0" xCoord="864" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="733" yCoord="517"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="E_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -6378,18 +6436,18 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="443" yCoord="238"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="386"/>
     </arc>
     <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="557" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="676" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="545" yCoord="390"/>
     </arc>
     <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="283" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="396"/>
     </arc>
-    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_General" target="E_General_Path_Done" type="timed" weight="1">
+    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_General" target="E_General_Path_Done" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6405,8 +6463,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="708" yCoord="535"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="696"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="E_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -6424,22 +6482,22 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="505" yCoord="706"/>
+      <arcpath arcPointType="false" id="1" xCoord="150" yCoord="705"/>
     </arc>
     <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="797" yCoord="533"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="702"/>
     </arc>
     <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="886" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="708"/>
     </arc>
     <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="E_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
+      <arcpath arcPointType="false" id="0" xCoord="976" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="514" yCoord="714"/>
     </arc>
-    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6455,58 +6513,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
-    </arc>
-    <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
-    </arc>
-    <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
-    </arc>
-    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="585"/>
     </arc>
     <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6524,8 +6532,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="630"/>
     </arc>
     <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6543,8 +6551,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="900" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="900" yCoord="600"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6562,8 +6570,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="990" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="990" yCoord="570"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6581,8 +6589,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="602"/>
+      <arcpath arcPointType="false" id="1" xCoord="805" yCoord="651"/>
     </arc>
     <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6600,8 +6608,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="805" yCoord="641"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="601"/>
     </arc>
     <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6619,8 +6627,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="601"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="621"/>
     </arc>
     <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6638,8 +6646,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="895" yCoord="611"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -6657,8 +6665,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="985" yCoord="591"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -6676,10 +6684,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="985" yCoord="581"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
-    <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_N" target="S_Prio" type="normal" weight="1">
+    <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_E" target="S_Prio" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6695,16 +6703,123 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="97"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="E_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="610" yCoord="194"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="375"/>
+    </arc>
+    <arc id="I35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="606" yCoord="192"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="490"/>
+    </arc>
+    <arc id="A42" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="Center" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="141" yCoord="410"/>
+      <arcpath arcPointType="false" id="1" xCoord="261" yCoord="237"/>
+    </arc>
+    <arc id="A43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="262" yCoord="237"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="415"/>
+    </arc>
+    <arc id="A44" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="422" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="420"/>
+    </arc>
+    <arc id="A45" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Prio_Path" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="602" yCoord="187"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="425"/>
+    </arc>
+    <arc id="A46" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="135" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="135" yCoord="690"/>
+    </arc>
+    <arc id="I41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="Took_Prio" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="139" yCoord="430"/>
+    </arc>
+    <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Entry_Roadsegment" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="438"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="500"/>
     </arc>
   </net>
   <net active="true" id="SPriority" type="P/T net">
-    <place displayName="true" id="S_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="285" positionY="150">
+    <place displayName="true" id="S_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="375" positionY="150">
       <type>
         <text>dot</text>
         <structure>
@@ -6712,7 +6827,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="-11" nameOffsetY="15" positionX="405" positionY="210">
+    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="1" nameOffsetY="-7" positionX="420" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -6720,7 +6835,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="285" positionY="75">
+    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="375" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -6728,7 +6843,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="210" positionY="465">
+    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="120" positionY="690">
       <type>
         <text>dot</text>
         <structure>
@@ -6736,7 +6851,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="210" positionY="210">
+    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="255" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -6744,7 +6859,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="555" positionY="285">
+    <place displayName="true" id="S_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="675" positionY="420">
       <type>
         <text>dot</text>
         <structure>
@@ -6771,7 +6886,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="660" positionY="390">
+    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="-1" nameOffsetY="10" positionX="795" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6779,7 +6894,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="46" nameOffsetY="51" positionX="735" positionY="390">
+    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="-1" nameOffsetY="22" positionX="885" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6787,7 +6902,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="810" positionY="390">
+    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="-2" nameOffsetY="17" positionX="975" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6795,7 +6910,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Prio_Path" initialMarking="0" invariant="&lt; inf" name="S_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="510" positionY="165">
+    <place displayName="true" id="S_Prio_Path" initialMarking="0" invariant="&lt; inf" name="S_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="600" positionY="165">
       <type>
         <text>dot</text>
         <structure>
@@ -6803,7 +6918,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_General" initialMarking="0" invariant="&lt; inf" name="S_General" nameOffsetX="39" nameOffsetY="1" positionX="585" positionY="390">
+    <place displayName="true" id="N_General" initialMarking="0" invariant="&lt; inf" name="N_General" nameOffsetX="-10" nameOffsetY="17" positionX="705" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -6811,7 +6926,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="210" positionY="330">
+    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="345" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -6819,7 +6934,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Prio" nameOffsetX="0" nameOffsetY="0" positionX="510" positionY="75">
+    <place displayName="true" id="W_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Prio" nameOffsetX="0" nameOffsetY="0" positionX="600" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -6827,15 +6942,15 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_S" infiniteServer="false" name="Update_Prio_S" nameOffsetX="43" nameOffsetY="1" player="0" positionX="405" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Can_Go_taken" infiniteServer="false" name="Can_Go_taken" nameOffsetX="111" nameOffsetY="25" player="0" positionX="210" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_Cant_Take_Prio" infiniteServer="false" name="S_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="735" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_Cant_Take_General" infiniteServer="false" name="S_Cant_Take_General" nameOffsetX="81" nameOffsetY="54" player="0" positionX="405" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_General_Path_Done" infiniteServer="false" name="S_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="405" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="All_Clear" infiniteServer="false" name="All_Clear" nameOffsetX="3" nameOffsetY="22" player="0" positionX="210" positionY="390" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="5" nameOffsetY="17" player="0" positionX="630" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="17" nameOffsetY="18" player="0" positionX="735" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="6" nameOffsetY="17" player="0" positionX="855" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_S" infiniteServer="false" name="Update_Prio_S" nameOffsetX="43" nameOffsetY="1" player="0" positionX="495" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="General_taken" infiniteServer="false" name="General_taken" nameOffsetX="0" nameOffsetY="21" player="0" positionX="345" positionY="480" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_Cant_Take_Prio" infiniteServer="false" name="S_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="855" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_Cant_Take_General" infiniteServer="false" name="S_Cant_Take_General" nameOffsetX="82" nameOffsetY="43" player="0" positionX="525" positionY="375" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="S_General_Path_Done" infiniteServer="false" name="S_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="495" positionY="690" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="53" nameOffsetY="44" player="0" positionX="795" positionY="630" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="53" nameOffsetY="47" player="0" positionX="885" positionY="600" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_W_Can_Go" infiniteServer="false" name="Clear_W_Can_Go" nameOffsetX="63" nameOffsetY="46" player="0" positionX="975" positionY="570" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Took_Prio" infiniteServer="false" name="Took_Prio" nameOffsetX="0" nameOffsetY="16" player="0" positionX="120" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio" target="Update_Prio_S" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
@@ -6852,8 +6967,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="161"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -6871,8 +6986,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
+      <arcpath arcPointType="false" id="0" xCoord="510" yCoord="140"/>
+      <arcpath arcPointType="false" id="1" xCoord="445" yCoord="214"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_S" type="timed" weight="1">
       <hlinscription>
@@ -6890,10 +7005,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="96"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
-    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6909,8 +7024,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="431" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="S_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -6928,10 +7043,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="449" yCoord="231"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="416"/>
     </arc>
-    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6947,10 +7062,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="275" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
-    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
+    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Center" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6966,18 +7081,18 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="275" yCoord="239"/>
     </arc>
     <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="230"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="421"/>
     </arc>
     <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="705" yCoord="434"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="426"/>
     </arc>
-    <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
+    <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -6993,10 +7108,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="513"/>
     </arc>
-    <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
+    <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7012,8 +7127,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="511"/>
     </arc>
     <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7031,8 +7146,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="875" yCoord="420"/>
+      <arcpath arcPointType="false" id="1" xCoord="979" yCoord="515"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="S_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -7050,8 +7165,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="173"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="S_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -7069,10 +7184,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="626" yCoord="190"/>
+      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="411"/>
     </arc>
-    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="S_General" type="normal" weight="1">
+    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_Cant_Take_Prio" target="N_General" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7088,8 +7203,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="864" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="733" yCoord="517"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="S_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -7107,18 +7222,18 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="443" yCoord="238"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="386"/>
     </arc>
     <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="557" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="676" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="545" yCoord="390"/>
     </arc>
     <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="283" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="396"/>
     </arc>
-    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_General" target="S_General_Path_Done" type="timed" weight="1">
+    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_General" target="S_General_Path_Done" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7134,8 +7249,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="708" yCoord="535"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="696"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="S_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -7153,22 +7268,22 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="505" yCoord="706"/>
+      <arcpath arcPointType="false" id="1" xCoord="150" yCoord="705"/>
     </arc>
-    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="797" yCoord="533"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="702"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="886" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="708"/>
     </arc>
     <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="S_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
+      <arcpath arcPointType="false" id="0" xCoord="976" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="514" yCoord="714"/>
     </arc>
-    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7184,10 +7299,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="585"/>
     </arc>
-    <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
+    <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7203,10 +7318,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="630"/>
     </arc>
-    <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+    <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7222,58 +7337,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
-    </arc>
-    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
-    </arc>
-    <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="900" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="900" yCoord="600"/>
     </arc>
     <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7291,10 +7356,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="990" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="990" yCoord="570"/>
     </arc>
-    <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
+    <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7310,10 +7375,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="602"/>
+      <arcpath arcPointType="false" id="1" xCoord="805" yCoord="651"/>
     </arc>
-    <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7329,10 +7394,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="805" yCoord="641"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="601"/>
     </arc>
-    <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
+    <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7348,10 +7413,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="601"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="621"/>
     </arc>
-    <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7367,8 +7432,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="895" yCoord="611"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
     <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_W_Can_Go" type="timed" weight="1">
       <hlinscription>
@@ -7386,8 +7451,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="985" yCoord="591"/>
     </arc>
     <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_W_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
@@ -7405,8 +7470,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="985" yCoord="581"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_S" target="W_Prio" type="normal" weight="1">
       <hlinscription>
@@ -7424,16 +7489,123 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="97"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="S_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="610" yCoord="194"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="375"/>
+    </arc>
+    <arc id="I35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="606" yCoord="192"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="490"/>
+    </arc>
+    <arc id="A42" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="Center" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="141" yCoord="410"/>
+      <arcpath arcPointType="false" id="1" xCoord="261" yCoord="237"/>
+    </arc>
+    <arc id="A43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="262" yCoord="237"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="415"/>
+    </arc>
+    <arc id="A44" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="422" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="420"/>
+    </arc>
+    <arc id="A45" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Prio_Path" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="602" yCoord="187"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="425"/>
+    </arc>
+    <arc id="A46" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="135" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="135" yCoord="690"/>
+    </arc>
+    <arc id="I41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="Took_Prio" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="139" yCoord="430"/>
+    </arc>
+    <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Entry_Roadsegment" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="438"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="500"/>
     </arc>
   </net>
   <net active="true" id="WPriority" type="P/T net">
-    <place displayName="true" id="W_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="285" positionY="150">
+    <place displayName="true" id="W_Prio" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Prio" nameOffsetX="-15" nameOffsetY="20" positionX="375" positionY="150">
       <type>
         <text>dot</text>
         <structure>
@@ -7441,7 +7613,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="-11" nameOffsetY="15" positionX="405" positionY="210">
+    <place displayName="true" id="W_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Can_Go" nameOffsetX="1" nameOffsetY="-7" positionX="420" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -7449,7 +7621,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="285" positionY="75">
+    <place displayName="true" id="PHASE_Enter_Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_Enter_Center" nameOffsetX="55" nameOffsetY="-12" positionX="375" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -7457,7 +7629,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="210" positionY="465">
+    <place displayName="true" id="PHASE_ENTER_ENTRIES" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="PHASE_ENTER_ENTRIES" nameOffsetX="63" nameOffsetY="48" positionX="120" positionY="690">
       <type>
         <text>dot</text>
         <structure>
@@ -7465,7 +7637,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="210" positionY="210">
+    <place displayName="true" id="Center" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="Center" nameOffsetX="28" nameOffsetY="-8" positionX="255" positionY="210">
       <type>
         <text>dot</text>
         <structure>
@@ -7473,7 +7645,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="555" positionY="285">
+    <place displayName="true" id="W_Entry_Roadsegment" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="W_Entry_Roadsegment" nameOffsetX="71" nameOffsetY="52" positionX="675" positionY="420">
       <type>
         <text>dot</text>
         <structure>
@@ -7500,7 +7672,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </hlinitialMarking>
     </place>
-    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="660" positionY="390">
+    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="-1" nameOffsetY="10" positionX="795" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -7508,7 +7680,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="46" nameOffsetY="51" positionX="735" positionY="390">
+    <place displayName="true" id="E_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="E_Can_Go" nameOffsetX="-1" nameOffsetY="22" positionX="885" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -7516,7 +7688,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="N_Can_Go" nameOffsetX="45" nameOffsetY="47" positionX="810" positionY="390">
+    <place displayName="true" id="S_Can_Go" initialMarking="0" inscription="&lt; inf" invariant="&lt; inf" name="S_Can_Go" nameOffsetX="-2" nameOffsetY="17" positionX="975" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -7524,7 +7696,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_Prio_Path" initialMarking="0" invariant="&lt; inf" name="W_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="510" positionY="165">
+    <place displayName="true" id="W_Prio_Path" initialMarking="0" invariant="&lt; inf" name="W_Prio_Path" nameOffsetX="47" nameOffsetY="-7" positionX="600" positionY="165">
       <type>
         <text>dot</text>
         <structure>
@@ -7532,7 +7704,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="W_General" initialMarking="0" invariant="&lt; inf" name="W_General" nameOffsetX="39" nameOffsetY="1" positionX="585" positionY="390">
+    <place displayName="true" id="N_General" initialMarking="0" invariant="&lt; inf" name="N_General" nameOffsetX="-10" nameOffsetY="17" positionX="705" positionY="510">
       <type>
         <text>dot</text>
         <structure>
@@ -7540,7 +7712,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="210" positionY="330">
+    <place displayName="true" id="Clear_Can_Gos" initialMarking="0" invariant="&lt; inf" name="Clear_Can_Gos" nameOffsetX="-12" nameOffsetY="19" positionX="345" positionY="585">
       <type>
         <text>dot</text>
         <structure>
@@ -7548,7 +7720,7 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </type>
     </place>
-    <place displayName="true" id="N_Prio" initialMarking="1" inscription="&lt; inf" invariant="&lt; inf" name="N_Prio" nameOffsetX="-14" nameOffsetY="3" positionX="510" positionY="75">
+    <place displayName="true" id="N_Prio" initialMarking="1" inscription="&lt; inf" invariant="&lt; inf" name="N_Prio" nameOffsetX="0" nameOffsetY="0" positionX="600" positionY="75">
       <type>
         <text>dot</text>
         <structure>
@@ -7575,15 +7747,15 @@ This means we allow prioritization and alternation. If the prioritized direction
         </structure>
       </hlinitialMarking>
     </place>
-    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_W" infiniteServer="false" name="Update_Prio_W" nameOffsetX="43" nameOffsetY="1" player="0" positionX="405" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Can_Go_taken" infiniteServer="false" name="Can_Go_taken" nameOffsetX="111" nameOffsetY="25" player="0" positionX="210" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_Cant_Take_Prio" infiniteServer="false" name="W_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="735" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_Cant_Take_General" infiniteServer="false" name="W_Cant_Take_General" nameOffsetX="81" nameOffsetY="54" player="0" positionX="405" positionY="285" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_General_Path_Done" infiniteServer="false" name="W_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="405" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="All_Clear" infiniteServer="false" name="All_Clear" nameOffsetX="3" nameOffsetY="22" player="0" positionX="210" positionY="390" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="5" nameOffsetY="17" player="0" positionX="630" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="17" nameOffsetY="18" player="0" positionX="735" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
-    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="6" nameOffsetY="17" player="0" positionX="855" positionY="465" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="90" displayName="true" distribution="constant" firingMode="Oldest" id="Update_Prio_W" infiniteServer="false" name="Update_Prio_W" nameOffsetX="43" nameOffsetY="1" player="0" positionX="495" positionY="120" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="General_taken" infiniteServer="false" name="General_taken" nameOffsetX="0" nameOffsetY="21" player="0" positionX="345" positionY="480" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_Cant_Take_Prio" infiniteServer="false" name="W_Cant_Take_Prio" nameOffsetX="106" nameOffsetY="-16" player="0" positionX="855" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_Cant_Take_General" infiniteServer="false" name="W_Cant_Take_General" nameOffsetX="82" nameOffsetY="43" player="0" positionX="525" positionY="375" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="W_General_Path_Done" infiniteServer="false" name="W_General_Path_Done" nameOffsetX="61" nameOffsetY="47" player="0" positionX="495" positionY="690" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_N_Can_Go" infiniteServer="false" name="Clear_N_Can_Go" nameOffsetX="53" nameOffsetY="44" player="0" positionX="795" positionY="630" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_E_Can_Go" infiniteServer="false" name="Clear_E_Can_Go" nameOffsetX="53" nameOffsetY="47" player="0" positionX="885" positionY="600" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Clear_S_Can_Go" infiniteServer="false" name="Clear_S_Can_Go" nameOffsetX="63" nameOffsetY="46" player="0" positionX="975" positionY="570" priority="0" urgent="false" value="1.0" weight="1.0"/>
+    <transition angle="0" displayName="true" distribution="constant" firingMode="Oldest" id="Took_Prio" infiniteServer="false" name="Took_Prio" nameOffsetX="0" nameOffsetY="16" player="0" positionX="120" positionY="405" priority="0" urgent="false" value="1.0" weight="1.0"/>
     <arc id="A1" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio" target="Update_Prio_W" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
@@ -7600,8 +7772,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="316" yCoord="161"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="161"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
     <arc id="A16" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="W_Can_Go" type="normal" weight="1">
       <hlinscription>
@@ -7619,8 +7791,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="140"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="210"/>
+      <arcpath arcPointType="false" id="0" xCoord="510" yCoord="140"/>
+      <arcpath arcPointType="false" id="1" xCoord="445" yCoord="214"/>
     </arc>
     <arc id="A28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="PHASE_Enter_Center" target="Update_Prio_W" type="timed" weight="1">
       <hlinscription>
@@ -7638,10 +7810,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="314" yCoord="97"/>
-      <arcpath arcPointType="false" id="1" xCoord="405" yCoord="135"/>
+      <arcpath arcPointType="false" id="0" xCoord="404" yCoord="96"/>
+      <arcpath arcPointType="false" id="1" xCoord="495" yCoord="135"/>
     </arc>
-    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A29" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7657,8 +7829,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="407" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="431" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
     <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="W_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -7676,10 +7848,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="436" yCoord="229"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="449" yCoord="231"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="416"/>
     </arc>
-    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Can_Go_taken" type="timed" weight="1">
+    <arc id="A30" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="General_taken" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7695,10 +7867,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="275" yCoord="239"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="480"/>
     </arc>
-    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Center" type="normal" weight="1">
+    <arc id="A34" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Center" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7714,18 +7886,18 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="286"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="240"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="480"/>
+      <arcpath arcPointType="false" id="1" xCoord="275" yCoord="239"/>
     </arc>
     <arc id="I7" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="228"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="284" yCoord="230"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="421"/>
     </arc>
     <arc id="I8" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_Prio" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="586" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="705" yCoord="434"/>
+      <arcpath arcPointType="false" id="1" xCoord="865" yCoord="426"/>
     </arc>
-    <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
+    <arc id="A14" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7741,10 +7913,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="313"/>
-      <arcpath arcPointType="false" id="1" xCoord="690" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="818" yCoord="513"/>
     </arc>
-    <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
+    <arc id="A15" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="E_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7760,10 +7932,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="870" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="511"/>
     </arc>
-    <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="N_Can_Go" type="normal" weight="1">
+    <arc id="A17" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="S_Can_Go" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7779,8 +7951,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="756" yCoord="301"/>
-      <arcpath arcPointType="false" id="1" xCoord="825" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="875" yCoord="420"/>
+      <arcpath arcPointType="false" id="1" xCoord="979" yCoord="515"/>
     </arc>
     <arc id="A13" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="W_Prio_Path" type="normal" weight="1">
       <hlinscription>
@@ -7798,8 +7970,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="180"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="173"/>
     </arc>
     <arc id="A16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="W_Cant_Take_Prio" type="timed" weight="1">
       <hlinscription>
@@ -7817,10 +7989,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="539" yCoord="188"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="626" yCoord="190"/>
+      <arcpath arcPointType="false" id="1" xCoord="866" yCoord="411"/>
     </arc>
-    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="W_General" type="normal" weight="1">
+    <arc id="A18" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_Cant_Take_Prio" target="N_General" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7836,8 +8008,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="309"/>
-      <arcpath arcPointType="false" id="1" xCoord="615" yCoord="405"/>
+      <arcpath arcPointType="false" id="0" xCoord="864" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="733" yCoord="517"/>
     </arc>
     <arc id="A19" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="W_Cant_Take_General" type="timed" weight="1">
       <hlinscription>
@@ -7855,18 +8027,18 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="421" yCoord="241"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="285"/>
+      <arcpath arcPointType="false" id="0" xCoord="443" yCoord="238"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="386"/>
     </arc>
     <arc id="I16" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="557" yCoord="302"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="676" yCoord="431"/>
+      <arcpath arcPointType="false" id="1" xCoord="545" yCoord="390"/>
     </arc>
     <arc id="I17" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="231"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="283" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="535" yCoord="396"/>
     </arc>
-    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_General" target="W_General_Path_Done" type="timed" weight="1">
+    <arc id="A20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_General" target="W_General_Path_Done" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7882,8 +8054,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="587" yCoord="411"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="708" yCoord="535"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="696"/>
     </arc>
     <arc id="A21" inscription="1" nameOffsetX="0" nameOffsetY="0" source="W_General_Path_Done" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
       <hlinscription>
@@ -7901,22 +8073,22 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="416" yCoord="482"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="505" yCoord="706"/>
+      <arcpath arcPointType="false" id="1" xCoord="150" yCoord="705"/>
     </arc>
-    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="410"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+    <arc id="I20" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="797" yCoord="533"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="702"/>
     </arc>
-    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="480"/>
+    <arc id="I21" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="886" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="515" yCoord="708"/>
     </arc>
-    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="409"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="495"/>
+    <arc id="I22" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="W_General_Path_Done" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="976" yCoord="531"/>
+      <arcpath arcPointType="false" id="1" xCoord="514" yCoord="714"/>
     </arc>
-    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Can_Go_taken" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A23" inscription="1" nameOffsetX="0" nameOffsetY="0" source="General_taken" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7932,10 +8104,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="317"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="330"/>
+      <arcpath arcPointType="false" id="0" xCoord="360" yCoord="510"/>
+      <arcpath arcPointType="false" id="1" xCoord="360" yCoord="585"/>
     </arc>
-    <arc id="A24" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="All_Clear" type="timed" weight="1">
+    <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7951,10 +8123,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="361"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="390"/>
+      <arcpath arcPointType="false" id="0" xCoord="810" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="810" yCoord="630"/>
     </arc>
-    <arc id="A25" inscription="1" nameOffsetX="0" nameOffsetY="0" source="All_Clear" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+    <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -7970,22 +8142,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="226" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="900" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="900" yCoord="600"/>
     </arc>
-    <arc id="I26" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="661" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I27" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="737" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="I28" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="All_Clear" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="811" yCoord="406"/>
-      <arcpath arcPointType="false" id="1" xCoord="225" yCoord="405"/>
-    </arc>
-    <arc id="A31" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="E_Can_Go" target="Clear_E_Can_Go" type="timed" weight="1">
+    <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8001,10 +8161,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="669" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="990" yCoord="540"/>
+      <arcpath arcPointType="false" id="1" xCoord="990" yCoord="570"/>
     </arc>
-    <arc id="A32" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="S_Can_Go" target="Clear_S_Can_Go" type="timed" weight="1">
+    <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8020,10 +8180,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="751" yCoord="421"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="465"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="602"/>
+      <arcpath arcPointType="false" id="1" xCoord="805" yCoord="651"/>
     </arc>
-    <arc id="A35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="N_Can_Go" target="Clear_N_Can_Go" type="timed" weight="1">
+    <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8039,10 +8199,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="833" yCoord="419"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="805" yCoord="641"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="601"/>
     </arc>
-    <arc id="A33" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
+    <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_E_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8058,10 +8218,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="350"/>
-      <arcpath arcPointType="false" id="1" xCoord="645" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="601"/>
+      <arcpath arcPointType="false" id="1" xCoord="895" yCoord="621"/>
     </arc>
-    <arc id="A36" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_E_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8077,10 +8237,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="641" yCoord="477"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="895" yCoord="611"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
-    <arc id="A37" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
+    <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_S_Can_Go" type="timed" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8096,10 +8256,10 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="750" yCoord="480"/>
+      <arcpath arcPointType="false" id="0" xCoord="375" yCoord="600"/>
+      <arcpath arcPointType="false" id="1" xCoord="985" yCoord="591"/>
     </arc>
-    <arc id="A38" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
+    <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_S_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
       <hlinscription>
         <text>1'dot</text>
         <structure>
@@ -8115,46 +8275,8 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="746" yCoord="487"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
-    </arc>
-    <arc id="A39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Clear_Can_Gos" target="Clear_N_Can_Go" type="timed" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="240" yCoord="349"/>
-      <arcpath arcPointType="false" id="1" xCoord="870" yCoord="480"/>
-    </arc>
-    <arc id="A40" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Clear_N_Can_Go" target="Clear_Can_Gos" type="normal" weight="1">
-      <hlinscription>
-        <text>1'dot</text>
-        <structure>
-          <numberof>
-            <subterm>
-              <numberconstant value="1">
-                <positive/>
-              </numberconstant>
-            </subterm>
-            <subterm>
-              <useroperator declaration="dot"/>
-            </subterm>
-          </numberof>
-        </structure>
-      </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="866" yCoord="490"/>
-      <arcpath arcPointType="false" id="1" xCoord="240" yCoord="345"/>
+      <arcpath arcPointType="false" id="0" xCoord="985" yCoord="581"/>
+      <arcpath arcPointType="false" id="1" xCoord="375" yCoord="600"/>
     </arc>
     <arc id="A41" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Update_Prio_W" target="N_Prio" type="normal" weight="1">
       <hlinscription>
@@ -8172,12 +8294,119 @@ This means we allow prioritization and alternation. If the prioritized direction
           </numberof>
         </structure>
       </hlinscription>
-      <arcpath arcPointType="false" id="0" xCoord="437" yCoord="136"/>
-      <arcpath arcPointType="false" id="1" xCoord="510" yCoord="105"/>
+      <arcpath arcPointType="false" id="0" xCoord="525" yCoord="135"/>
+      <arcpath arcPointType="false" id="1" xCoord="602" yCoord="97"/>
     </arc>
     <arc id="I39" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="W_Cant_Take_General" type="tapnInhibitor" weight="1">
-      <arcpath arcPointType="false" id="0" xCoord="516" yCoord="192"/>
-      <arcpath arcPointType="false" id="1" xCoord="420" yCoord="300"/>
+      <arcpath arcPointType="false" id="0" xCoord="610" yCoord="194"/>
+      <arcpath arcPointType="false" id="1" xCoord="540" yCoord="375"/>
+    </arc>
+    <arc id="I35" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="606" yCoord="192"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="490"/>
+    </arc>
+    <arc id="A42" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="Center" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="141" yCoord="410"/>
+      <arcpath arcPointType="false" id="1" xCoord="261" yCoord="237"/>
+    </arc>
+    <arc id="A43" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="Center" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="262" yCoord="237"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="415"/>
+    </arc>
+    <arc id="A44" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Can_Go" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="422" yCoord="233"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="420"/>
+    </arc>
+    <arc id="A45" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Prio_Path" target="Took_Prio" type="timed" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="602" yCoord="187"/>
+      <arcpath arcPointType="false" id="1" xCoord="140" yCoord="425"/>
+    </arc>
+    <arc id="A46" inscription="1" nameOffsetX="0" nameOffsetY="0" source="Took_Prio" target="PHASE_ENTER_ENTRIES" type="normal" weight="1">
+      <hlinscription>
+        <text>1'dot</text>
+        <structure>
+          <numberof>
+            <subterm>
+              <numberconstant value="1">
+                <positive/>
+              </numberconstant>
+            </subterm>
+            <subterm>
+              <useroperator declaration="dot"/>
+            </subterm>
+          </numberof>
+        </structure>
+      </hlinscription>
+      <arcpath arcPointType="false" id="0" xCoord="135" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="135" yCoord="690"/>
+    </arc>
+    <arc id="I41" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="Took_Prio" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="435"/>
+      <arcpath arcPointType="false" id="1" xCoord="139" yCoord="430"/>
+    </arc>
+    <arc id="I42" inscription="[0,inf)" nameOffsetX="0" nameOffsetY="0" source="W_Entry_Roadsegment" target="General_taken" type="tapnInhibitor" weight="1">
+      <arcpath arcPointType="false" id="0" xCoord="675" yCoord="438"/>
+      <arcpath arcPointType="false" id="1" xCoord="365" yCoord="500"/>
     </arc>
   </net>
   <feature isColored="false" isGame="false" isStochastic="false" isTimed="false"/>
