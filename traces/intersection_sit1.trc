@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<trace>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="NPriority_Update_Prio_N">
+    <token age="0" place="Shared_N_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="NPriority_N_Cant_Take_Prio">
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="NPriority_N_Prio_Path"/>
+  </transition>
+  <transition id="EPriority_E_Cant_Take_General">
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="SPriority_S_Cant_Take_General">
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="WPriority_W_Cant_Take_General">
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="GeneralPrio_General_Wasnt_Taken">
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="North_N_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="North_N_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="East_E_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="East_E_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="South_S_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="South_S_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="West_W_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="West_W_arrival">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="EPriority_Update_Prio_E">
+    <token age="0" place="Shared_E_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="EPriority_E_Cant_Take_Prio">
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="EPriority_E_Prio_Path"/>
+  </transition>
+  <transition id="SPriority_S_Cant_Take_General">
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="NPriority_N_Cant_Take_General">
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="WPriority_W_Cant_Take_General">
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="GeneralPrio_General_Wasnt_Taken">
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="North_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_N_Input"/>
+    <token age="0" place="North_N_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="East_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Input"/>
+    <token age="0" place="East_E_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="South_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_S_Input"/>
+    <token age="0" place="South_S_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="West_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_W_Input"/>
+    <token age="0" place="West_W_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="SPriority_Update_Prio_S">
+    <token age="0" place="Shared_S_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="South_Leave_S_Entry_Roadsegment">
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_S_Can_Go"/>
+  </transition>
+  <transition id="SPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="SPriority_S_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="South_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_S_Input"/>
+    <token age="0" place="South_S_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="North_Enter_N_Exit_Roadsegment">
+    <token age="0" place="North_N_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="South_Reset_Came_From_S">
+    <token age="0" place="Shared_Came_From_S"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="WPriority_Update_Prio_W">
+    <token age="0" place="Shared_W_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="West_Leave_W_Entry_Roadsegment">
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_W_Can_Go"/>
+  </transition>
+  <transition id="WPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="WPriority_W_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="West_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_W_Input"/>
+    <token age="0" place="West_W_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="North_Leave_N_Exit_Roadsegment">
+    <token age="0" place="Shared_N_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="South_Enter_S_Exit_Roadsegment">
+    <token age="0" place="South_S_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="West_Reset_Came_From_W">
+    <token age="0" place="Shared_Came_From_W"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="NPriority_Update_Prio_N">
+    <token age="0" place="Shared_N_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="North_Leave_N_Entry_Roadsegment">
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_N_Can_Go"/>
+  </transition>
+  <transition id="NPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="NPriority_N_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="North_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_N_Input"/>
+    <token age="0" place="North_N_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="South_Leave_S_Exit_Roadsegment">
+    <token age="0" place="Shared_S_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="West_Enter_W_Exit_Roadsegment">
+    <token age="0" place="West_W_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="North_Reset_Came_From_N">
+    <token age="0" place="Shared_Came_From_N"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="EPriority_Update_Prio_E">
+    <token age="0" place="Shared_E_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="East_Leave_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_E_Can_Go"/>
+  </transition>
+  <transition id="EPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="EPriority_E_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="East_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Input"/>
+    <token age="0" place="East_E_Entry_Roadsgment_Slack"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="West_Leave_W_Exit_Roadsegment">
+    <token age="0" place="Shared_W_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="South_Enter_S_Exit_Roadsegment">
+    <token age="0" place="South_S_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="East_Reset_Came_From_E">
+    <token age="0" place="Shared_Came_From_E"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="SPriority_Update_Prio_S">
+    <token age="0" place="Shared_S_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="South_Leave_S_Entry_Roadsegment">
+    <token age="0" place="Shared_S_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_S_Can_Go"/>
+  </transition>
+  <transition id="SPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="SPriority_S_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="South_Leave_S_Exit_Roadsegment">
+    <token age="0" place="Shared_S_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="North_Enter_N_Exit_Roadsegment">
+    <token age="0" place="North_N_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="South_Reset_Came_From_S">
+    <token age="0" place="Shared_Came_From_S"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="WPriority_Update_Prio_W">
+    <token age="0" place="Shared_W_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="West_Leave_W_Entry_Roadsegment">
+    <token age="0" place="Shared_W_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_W_Can_Go"/>
+  </transition>
+  <transition id="WPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="WPriority_W_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="North_Leave_N_Exit_Roadsegment">
+    <token age="0" place="Shared_N_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="East_Enter_E_Exit_Roadsegment">
+    <token age="0" place="East_E_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="West_Reset_Came_From_W">
+    <token age="0" place="Shared_Came_From_W"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="NPriority_Update_Prio_N">
+    <token age="0" place="Shared_N_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="North_Leave_N_Entry_Roadsegment">
+    <token age="0" place="Shared_N_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_N_Can_Go"/>
+  </transition>
+  <transition id="NPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="NPriority_N_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Could_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="East_Leave_E_Exit_Roadsegment">
+    <token age="0" place="Shared_E_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="South_Enter_S_Exit_Roadsegment">
+    <token age="0" place="South_S_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="North_Reset_Came_From_N">
+    <token age="0" place="Shared_Came_From_N"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="EPriority_Update_Prio_E">
+    <token age="0" place="Shared_E_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="East_Leave_E_Entry_Roadsegment">
+    <token age="0" place="Shared_E_Entry_Roadsegment"/>
+    <token age="0" place="Shared_Center_Slack"/>
+    <token age="0" place="Shared_E_Can_Go"/>
+  </transition>
+  <transition id="EPriority_Took_Prio">
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="EPriority_E_Prio_Path"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="South_Leave_S_Exit_Roadsegment">
+    <token age="0" place="Shared_S_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="North_Enter_N_Exit_Roadsegment">
+    <token age="0" place="North_N_Exit_Roadsegment_Slack"/>
+    <token age="0" place="Shared_Center"/>
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="East_Reset_Came_From_E">
+    <token age="0" place="Shared_Came_From_E"/>
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="SPriority_Update_Prio_S">
+    <token age="0" place="Shared_S_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="SPriority_S_Cant_Take_Prio">
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="SPriority_S_Prio_Path"/>
+  </transition>
+  <transition id="EPriority_E_Cant_Take_General">
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="NPriority_N_Cant_Take_General">
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="WPriority_W_Cant_Take_General">
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="GeneralPrio_General_Wasnt_Taken">
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+  <transition id="North_Leave_N_Exit_Roadsegment">
+    <token age="0" place="Shared_N_Exit_Roadsegment"/>
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_ALL_EXITS_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Exit_Roadsegments"/>
+  </transition>
+  <transition id="Clock_MTICK_CENTER_CLEAR">
+    <token age="0" place="Shared_PHASE_Clear_Center"/>
+  </transition>
+  <transition id="Clock_MTICK_CAME_FROMS_CLEAR">
+    <token age="0" place="Shared_PHASE_Reset_Came_From"/>
+  </transition>
+  <transition id="WPriority_Update_Prio_W">
+    <token age="0" place="Shared_W_Prio"/>
+    <token age="0" place="Shared_PHASE_Enter_Center"/>
+  </transition>
+  <transition id="WPriority_W_Cant_Take_Prio">
+    <token age="0" place="Shared_W_Can_Go"/>
+    <token age="0" place="WPriority_W_Prio_Path"/>
+  </transition>
+  <transition id="EPriority_E_Cant_Take_General">
+    <token age="0" place="Shared_E_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="SPriority_S_Cant_Take_General">
+    <token age="0" place="Shared_S_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="NPriority_N_Cant_Take_General">
+    <token age="0" place="Shared_N_Can_Go"/>
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="GeneralPrio_General_Wasnt_Taken">
+    <token age="0" place="Shared_General"/>
+  </transition>
+  <transition id="Clock_MTICK_Continue">
+    <token age="0" place="Shared_PHASE_ENTER_ENTRIES"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_N_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_N_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_E_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_E_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_S_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_S_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_Couldnt_Enter_W_Entry_Roadsegment">
+    <token age="0" place="Shared_PHASE_Enter_W_Entry_Roadsegment"/>
+  </transition>
+  <transition id="Clock_MTICK_STOP_CARS_ARRIVAL">
+    <token age="0" place="Shared_PHASE_Cars_arriving"/>
+  </transition>
+  <transition id="Clock_TICK">
+    <token age="0" place="Clock_PHASE_end"/>
+  </transition>
+</trace>

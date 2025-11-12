@@ -24,7 +24,64 @@ After this we implemented the clock:
 ### 1.3 Fairness/Priority/Alternation
 
 For each direction we created the following component:
-![](./images/intersection_alter.png)
+![](./images/intersection_fair1.png)
+
+And this is the GeneralPrio component:
+![](./images/intersection_fair2.png)
+
+## 2. Simulation trace
+
+### 2.1 Situation 1:
+
+> *2 cars arrives from each direction in the first tick. No other cars arrive during the simulation.*
+
+This is the start state, all inputs are empty.
+![](./images/sit1/0.png)
+
+This is at the after the first tick. From each direction 2 cars arrived.
+![](./images/sit1/sit1_1.png)
+
+After the second tick all cars advanced into the entry roadsegments.
+![](./images/sit1/sit1_2.png)
+
+Then a car from the south entered the center, this was because South had priority. The south Entry was also reoccupied by the next car waiting at the S_input queue.
+![](./images/sit1/3.png)
+
+The car in the center exited trough the N_Exit. This was undeterministic, since it firstly came from the south it had 3 choices N, E and W. In this same tick West took the center because it had priority. And the W entry was reoccupied because there was a car waiting in the W_input queue.
+![](./images/sit1/4.png)
+
+This process is now constantly repeated untill all the cars are at the output. And as expected we have served 8 cars. Again the amount of cars at each output is undeterministic.
+![](./images/sit1/final.png)
+
+The simulation is free of deadlock and livelock, it always completes.
+
+### 2.2 Simulation 2:
+
+>*One car arrives alternatingly from each direction until 8 cars have arrived. No other cars arrive during the simulation.*
+
+
+This is the start state, all inputs are empty.
+![](./images/sit2/0.png)
+
+At the first tick a car arrives at the north input
+![](./images/sit2/1.png)
+
+At the second tick a car arrives at the east input and the car who was at the north input advanced into the entry road segement.
+![](./images/sit2/2.png)
+
+Then the car from the north input took the center, because south had priority but there is no car at the south entry segement so north took it, because it was the only car at an entry segement.
+Also a car arrived at the south input.
+![](./images/sit2/3.png)
+
+The car which first came from the north took the w exit roadsegment. He couldve chose any of E, S and W.
+East took the center because it was the only direction which had an occupied entry segment.
+A car also arrives at the w input.
+![](./images/sit2/4.png)
+
+This repeats untill 8 cars were totally served. And then we finally are at this state.
+![](./images/sit2/final.png)
+
+The simulation is free of deadlock and livelock, it always completes.
 
 # Roundabout
 ## 1. Petri Net Model
