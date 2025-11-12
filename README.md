@@ -503,7 +503,7 @@ $`\exists \lozenge \text{deadlock}`$, or `EF deadlock`
 #### If there is a deadlock, describe how you can modify your net to make it deadlock-free.
 For the modified Petri net that produces a finite reachability graph, there is only a deadlock at the end of the last tick. In fact, every path in the net leads to an eventual deadlock at the end of the last tick. We can actually check this with this query: $`\forall \lozenge \text{deadlock}`$, or `AF deadlock` which will say that the property is satisfied.
 #### Can you identify this deadlock in the Reachablity/Coverability graph?
-
+Yes, in `images/roundabout/roundabout_R_ticks1_graph.png` one can see that `END_TICKS` is the very last transition fired.
 #### If there is no deadlock, describe why there is no deadlock. 
 Running the query on the original Petri net will never finish because it cannot find a path that causes deadlock, since the ticks are unbounded. 
 
