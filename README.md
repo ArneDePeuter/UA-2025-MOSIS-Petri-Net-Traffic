@@ -83,6 +83,33 @@ This repeats untill 8 cars were totally served. And then we finally are at this 
 
 The simulation is free of deadlock and livelock, it always completes.
 
+## Reachability/coverability analysis
+
+> Argue why your solution would (not) produce an infinite reachability graph.
+
+It would produce an infinite reachability graph, because:
+- the clock has no termination condition
+- there are undeterministic choices between generation of marks and termination of that generation (continuation), for example car arrival
+
+> Generate the reachability graph and discuss any patterns you identify.
+> - if your reachability graph is infinite, generate the graph for a representative variant of your model instead.
+> Can you add/remove one/multiple place(s)/transition(s)/arc(s) such that the reachability graph becomes finite if it was infinite (or vice-versa)?
+> - Your new model does not have to conform to the requirements.
+
+The reachability graph is infinite, also hard to dig into the details to identify patterns.
+
+So I created a variant petri net which doesn't result in an infite reachability graph.
+I removed the cyclic clock and also removed the generation from a car.
+
+In `output/intersection_non_inf_R_graph.dot` you can see the graph output.
+
+The output is reasonable, you cant take priority because there is no car at the entry. You cant take the general, this can be traversed in many paths. Etc... So this reachability graph makes sense and is finite. For many different situations you can place some marks for the initial condition and do tha analysis again. This way you can analyze finite reachability graphs for certain start conditions.
+
+> Generate the coverability graph and discuss any patterns you identify.
+
+The coverability graph gives a gigantic output so it is hard to deduce any patterns from it. I can hypothesize possible patterns, where the arrival of cars results in a `ω`.
+
+
 # Roundabout
 ## 1. Petri Net Model
 ![roundabout](output/Roundabout.png)

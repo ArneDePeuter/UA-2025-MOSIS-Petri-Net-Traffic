@@ -661,16 +661,10 @@ if __name__ == '__main__':
 		elif "coverability".startswith(value.lower()):
 			return "C"
 		raise argparse.ArgumentTypeError("Invalid type: %s. Expected prefix of 'reachability' or 'coverability'." % value.lower())
-	
-	def check_pn(value):
-		if "intersection".startswith(value.lower()):
-			return "intersection"
-		elif "roundabout".startswith(value.lower()):
-			return "roundabout"
-		raise argparse.ArgumentTypeError("Invalid type: %s. Expected prefix of 'intersection' or 'roundabout'." % value.lower())
 
 	parser = argparse.ArgumentParser(description="Generate the Reachability/Coverability graph of a Petri Net or find the P-Invariants.")
-	parser.add_argument('pn', type=check_pn, help="The kind of Petri Net to generate. Must be a prefix of 'intersection' or 'roundabout'. Casing will be ignored.")
+	parser.add_argument('input', help="The *.tapn file.")
+	parser.add_argument('output', nargs='?', type=argparse.FileType('wb'), default=None, help="The output file for GraphViz. When omitted, the console is used instead.")
 	parser.add_argument('type', type=check_type, help="The kind of graph to construct. Must be a prefix of 'reachability' or 'coverability'. Casing will be ignored.")
 	parser.add_argument('-t', '--title', default=None, help="The title to display in the plot. When omitted, the type of the graph will be shown.")
 	parser.add_argument('-s', '--start', default="box", help="The GraphViz shape to use for the start node. Defaults to 'box'.")
@@ -679,14 +673,14 @@ if __name__ == '__main__':
 	parser.add_argument('-I', '--iterations', type=check_positive, default=0, help="The maximal amount of iterations to use. For Reachability, the default is 1000; "
 																					"for Coverability, no limit is set by default.")
 	parser.add_argument('-p', '--invariants', action='store_true', help="Print out the P-Invariant formulas for the net.")
-	parser.add_argument('-g', '--graphviz', action='store_true', help="When used, the script outputs a graphviz file that represents the internal net. This can be used for checking inconsistencies between the TAPAAL visualization and how it is stored.")
+	parser.add_argument('-g', '--graphviz', action='store_true', help="When used, the script outputs a (net.dot) graphviz file that represents the internal net. This can be used for checking inconsistencies between the TAPAAL visualization and how it is stored.")
 
 	args = parser.parse_args()
-	
-	net = PetriNet(f"./petri_nets/{args.pn}.tapn")
+
+	net = PetriNet(args.input)
 
 	if args.graphviz:
-		with open(f"./output/{args.pn}_internal_net.dot", "wb") as file:
+		with open("net.dot", "wb") as file:
 			file.write(net.graphviz().encode("utf-8"))
 
 	if args.invariants:
@@ -709,6 +703,8 @@ if __name__ == '__main__':
 		if title is None:
 			title = "Coverability Graph"
 		gv = net.coverabilityGraph(title, args.start, it, args.table)
-
-	with open(f"./output/{args.pn}_{args.type}_graph.dot", "wb") as file:
-		file.write(gv.encode('utf-8'))
+	if args.output is None:
+		print(gv)
+	else:
+		args.output.write(gv.encode('utf-8'))
+		args.output.close()
