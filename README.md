@@ -369,7 +369,15 @@ Running the query on the original Petri net will never finish because it cannot 
 The reason there is no deadlock is because the entire roundabout works like a queue. First, it clears the exit. Then it proceeds with the center. Lastly, it clears the entry segment and then allows the input buffer to enter the entry. 
 ### Liveness
 #### Pick interesting transitions in your net and determine their liveness using queries.
+* Every transition part of the clock is L4-live and L2-live, because it can be fired at least once for every possible state but also $`k`$ times, where $`k`$ is the number of ticks. If the transition is unbounded (removing inhibitor arc between `TICKS` and `CHECK_ISMOVED`) then they are also L3-live. In fact, this is true for each transition in the Petri net.
+  * Let's pick `END_TICK` transition to test the query for L4-liveness in the representative variant: $`\forall \square (\exists \lozenge \text{END_TICK})`$ or `AG EF END_TICK`
+    * It checks whether from each reachable marking, there exists a path to a where `END_TICK` will eventually be enabled.
+    * The query can be found named `END_TICK is L4-live`
+* There is not a single transition that is L0-live (dead), otherwise it would be redundant.
+  * This would require making a query $`\neg \exists \lozenge \text{T}`$ or `NOT EF T` for a transition T
+    * In the `roundabout.tapn` file we use `TO_NW` as an example for this in query `TO_NW is not L0-live`
 #### Can you add a single place/transition/arc to alter this result?
+Yes. For instance, one can add an inhibitor arc from `TICKS` to any of the transitions to make that transition not L3-live anymore in the original, `roundabout_components.tapn` net.
 ### Fairness
 #### Argue convincingly that you've implemented fairness.
 Fairness, as defined in the assignment (cars can move max 1 step in every tick), is successfully implemented. For the model to not be fair, there needs to be an instance where a car moves more than a single step in one clock tick.
