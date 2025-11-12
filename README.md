@@ -83,7 +83,9 @@ This repeats untill 8 cars were totally served. And then we finally are at this 
 
 The simulation is free of deadlock and livelock, it always completes.
 
-## Reachability/coverability analysis
+## Scripting
+
+### Reachability/coverability analysis
 
 > Argue why your solution would (not) produce an infinite reachability graph.
 
@@ -98,7 +100,7 @@ It would produce an infinite reachability graph, because:
 
 The reachability graph is infinite, also hard to dig into the details to identify patterns.
 
-So I created a variant petri net which doesn't result in an infite reachability graph.
+So I created a variant petri net (`petri_nets/intersection_non_inf.tapn`) which doesn't result in an infite reachability graph.
 I removed the cyclic clock and also removed the generation from a car.
 
 In `output/intersection_non_inf_R_graph.dot` you can see the graph output.
@@ -108,6 +110,73 @@ The output is reasonable, you cant take priority because there is no car at the 
 > Generate the coverability graph and discuss any patterns you identify.
 
 The coverability graph gives a gigantic output so it is hard to deduce any patterns from it. I can hypothesize possible patterns, where the arrival of cars results in a `ω`.
+
+### Invariant analysis
+
+> Generate the P-invariants (place-invariants) for the model and explain what they mean in terms of each system's dynamics.
+
+These are the invariants:
+```
+P-Invariants:
+  M(W_Entry_Roadsegment) + M(West.W_Entry_Roadsgment_Slack) = 1
+  M(S_Entry_Roadsegment) + M(South.S_Entry_Roadsgment_Slack) = 1
+  M(S_Exit_Roadsegment) + M(South.S_Exit_Roadsegment_Slack) = 1
+  M(Center) + M(Center_Slack) + M(E_Exit_Roadsegment) + M(East.E_Exit_Roadsegment_Slack) = 2
+  M(N_Entry_Roadsegment) + M(North.N_Entry_Roadsgment_Slack) = 1
+  M(N_Exit_Roadsegment) + M(North.N_Exit_Roadsegment_Slack) = 1
+  M(E_Prio) + M(N_Prio) + M(S_Prio) + M(W_Prio) = 1
+  M(W_Exit_Roadsegment) + M(West.W_Exit_Roadsegment_Slack) = 1
+  M(E_Entry_Roadsegment) + M(East.E_Entry_Roadsgment_Slack) = 1
+  M(E_Exit_Roadsegment) + M(East.E_Exit_Roadsegment_Slack) = 1
+  M(Clock.PHASE_end) + M(EPriority.E_Prio_Path) + M(General) + M(NPriority.N_Prio_Path) + M(PHASE_Cars_arriving) + M(PHASE_Clear_Center) + M(PHASE_Clear_Exit_Roadsegments) + M(PHASE_ENTER_ENTRIES) + M(PHASE_Enter_Center) + M(PHASE_Enter_E_Entry_Roadsegment) + M(PHASE_Enter_N_Entry_Roadsegment) + M(PHASE_Enter_S_Entry_Roadsegment) + M(PHASE_Enter_W_Entry_Roadsegment) + M(PHASE_Reset_Came_From) + M(SPriority.S_Prio_Path) + M(WPriority.W_Prio_Path) = 1
+  M(Center) + M(Center_Slack) = 1
+```
+
+
+
+Explanation:
+```
+M(N_Entry_Roadsegment) + M(North.N_Entry_Roadsgment_Slack) = 1
+M(E_Entry_Roadsegment) + M(East.E_Entry_Roadsgment_Slack) = 1
+M(W_Entry_Roadsegment) + M(West.W_Entry_Roadsgment_Slack) = 1
+M(S_Entry_Roadsegment) + M(South.S_Entry_Roadsgment_Slack) = 1
+
+M(N_Exit_Roadsegment) + M(North.N_Exit_Roadsegment_Slack) = 1
+M(E_Exit_Roadsegment) + M(East.E_Exit_Roadsegment_Slack) = 1
+M(W_Exit_Roadsegment) + M(West.W_Exit_Roadsegment_Slack) = 1
+M(S_Exit_Roadsegment) + M(South.S_Exit_Roadsegment_Slack) = 1
+
+M(Center) + M(Center_Slack) = 1
+```
+All the above invariants are here because of the slack. The slack is there for boundedness. It is obvious that they must some to 1, other wise this wouldnt imply boundedness.
+
+---
+```
+M(E_Prio) + M(N_Prio) + M(S_Prio) + M(W_Prio) = 1
+```
+This implies that there is always only 1 priority equal to 1 at any time, which is what we want with a pass around priority token.
+
+---
+```
+M(Center) + M(Center_Slack) + M(E_Exit_Roadsegment) + M(East.E_Exit_Roadsegment_Slack) = 2
+M(Clock.PHASE_end) + M(EPriority.E_Prio_Path) + M(General) + M(NPriority.N_Prio_Path) + M(PHASE_Cars_arriving) + M(PHASE_Clear_Center) + M(PHASE_Clear_Exit_Roadsegments) + M(PHASE_ENTER_ENTRIES) + M(PHASE_Enter_Center) + M(PHASE_Enter_E_Entry_Roadsegment) + M(PHASE_Enter_N_Entry_Roadsegment) + M(PHASE_Enter_S_Entry_Roadsegment) + M(PHASE_Enter_W_Entry_Roadsegment) + M(PHASE_Reset_Came_From) + M(SPriority.S_Prio_Path) + M(WPriority.W_Prio_Path) = 1
+```
+These inviariants are not explainable.
+
+> Which invariants did you expect? Which ones are surprising? Why?
+
+I expected all the bounded invariants. But the last long invariants come suprising to me.
+
+> Can you add a single place/transition/arc to the model that changes these invariants (for better or worse)? Your new model does not have to conform to the requirements.
+
+A new petri net was created in: `petri_nets/intersection_new_invar.tapn`
+
+We simply added a place in the `N_Entry_Roadsgment_Slack`. And as expected the invariant changed.
+
+>         M(N_Entry_Roadsegment) + M(North.N_Entry_Roadsgment_Slack) = 2
+
+## TAPAAL query analysis
+
 
 
 # Roundabout
