@@ -227,11 +227,11 @@ As previously mentioned above, we can add a second token to any slack. This will
 
 # Roundabout
 ## 1. Petri Net Model
-![roundabout](output/Roundabout.png)
+![roundabout](images/roundabout/Roundabout.png)
 This Petri net models the roundabout fully as described in the assignment, including the additional semantics. It keeps a counter (buffer + storage places) that moves together with the car along the roundabout and increments every time the car moves on the center. When this counter reaches two, the corresponding car is blocked from moving further in the center and is thus forced to exit. This prevents the car from looping as well as from exiting the same direction that it entered from. 
 
 The following diagram abstracts the petri net and demonstrates its structure in an intuitive manner:
-![roundabout_diagram](output/roundabout_diagram.png)
+![roundabout_diagram](images/roundabout/roundabout_diagram.png)
 ## 2. Simulation Trace
 ### Trace 1: 2 cars arrive from each direction in the first tick. No other cars arrive during the simulation.
 The simulation trace of this scenario can be found in `/traces/roundabout_trace1.trc`. Let's describe what happens for each tick in this trace:
@@ -382,8 +382,23 @@ The representative variant can be found in `petri_nets/roundabout.tapn`, while t
 ### Generate the reachability graph and discuss any patterns you identify.
 Unfortunately, the reachability graph is extremely large (4 ticks, ~10K nodes) the moment we increase the number of ticks to the point where cars have arrived at the center and are able to move around nondeterministically. Due to this, it is very difficult to analyze the reachability graph.
 
-### Generate the coverability graph and discuss any patterns you identify.
+Here, for instance is a reachability graph for petri net that can simulate for 1 tick:
+![roundabout_r_ticks1](images/roundabout/roundabout_R_ticks1_graph.png)
 
+And this with 2 ticks:
+![roundabout_r_ticks2](images/roundabout/roundabout_R_ticks2_graph.png)
+
+### Generate the coverability graph and discuss any patterns you identify.
+Attempting to generate the coverability graph on the unbounded petri net (without components) `petri_nets/roundabout_unbounded.tapn` will lead to the algorithm terminating prematurely. This is presumably because it would keep either generating the coverability graph infinitely (which isn't supposed to happen) or the size of the Petri net simply extremely large that the graph itself also is.
+
+Here is a coverability graph limiting the number of iterations to 500:
+![roundabout_r_ticks2](images/roundabout/roundabout_C500_graph.png)
+
+Now, looking at the table of markings located at `output/roundabout_C500_table.csv`, the following places have `ω`:
+* `TICKS`, since it can be simulated forever
+* `[DIRECTION]_INPUT`, since input is unbounded by definition
+* Apparently, `CENTER_NE` gets `1` at state `S108` then immediately to `ω` at state `S109`, which doesn't make sense because reproducing the trace does not result in this at all, indicating most likely a bug in the coverability algorithm.
+  * This is an example, because there are much more places that get this that shouldn't.
 ## 3.2 Invariant analysis
 ### Generate the P-invariants (place-invariants) for the model and explain what they mean in terms of each system's dynamics.
 In general sense, a P-invariant of form $`M(x_1) + M(x_2) + ... + M(x_k) = n`$ means that for the sub-system containing places $`x_1, x_2, ..., x_k`$ and their connected transitions, the number of tokens will always amount to $`n`$.
@@ -467,8 +482,19 @@ $`+4c+t+9-\text{car_in_exit}`$
 #### Is the result what you expected? Why (not)?
 It is definitely what was expected, the only sources of infinite tokens is the clock and the arriving cars. Restricting the two bounds the Petri net as already discussed.
 #### Use one or multiple queries to check the boundedness of your net.
-To prove further our derived equation for boundedness, we shall use queries to verify that the variables that are not part of the P-invariants, are also bounded:
-[TODO]
+To prove further our derived equation for boundedness, we shall use queries to verify that the variables that are not part of the P-invariants, are also bounded. The query we used is form: $`\forall \square \text{place} \leq x`$ or `AG place <= n`, where place is the place we want to check and n is the boundedness we want to check the place for.
+* Inputs
+  * $`\forall \square \text{DIRECTION_INPUT} \leq c`$, where $`c`$ is `CARS_ARRIVAL_MAX` global constant in TAPAAL
+* Center
+  * $`\forall \square \text{CENTER_DIRECTION} \leq 1`$
+* Counters & center control
+  * $`\forall \square \text{BUFFER_DIRECTION} \leq 2`$
+  * $`\forall \square \text{STORAGE_DIRECTION} \leq 2`$
+  * $`\forall \square \text{CENTER_DIRECTION_CONTROL} \leq 1`$
+* Cars served
+  * $`\forall \square (t \geq 5 \implies \text{CARS_SERVED} \leq 4(t-5))`$, where $`c`$ is `CARS_ARRIVAL_MAX` global constant in TAPAAL
+  * $`\forall \square (t < 5 \implies \text{CARS_SERVED} = 0)`$
+
 ### Deadlock
 #### Use a query to find whether or not there is a deadlock in your net.
 The following query checks whether there exists a path that eventually causes deadlock:
@@ -477,7 +503,7 @@ $`\exists \lozenge \text{deadlock}`$, or `EF deadlock`
 #### If there is a deadlock, describe how you can modify your net to make it deadlock-free.
 For the modified Petri net that produces a finite reachability graph, there is only a deadlock at the end of the last tick. In fact, every path in the net leads to an eventual deadlock at the end of the last tick. We can actually check this with this query: $`\forall \lozenge \text{deadlock}`$, or `AF deadlock` which will say that the property is satisfied.
 #### Can you identify this deadlock in the Reachablity/Coverability graph?
-[TODO]
+
 #### If there is no deadlock, describe why there is no deadlock. 
 Running the query on the original Petri net will never finish because it cannot find a path that causes deadlock, since the ticks are unbounded. 
 
