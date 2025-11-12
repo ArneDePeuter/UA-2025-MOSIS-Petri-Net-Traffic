@@ -83,9 +83,9 @@ This repeats untill 8 cars were totally served. And then we finally are at this 
 
 The simulation is free of deadlock and livelock, it always completes.
 
-## Scripting
+## 3. Scripting
 
-### Reachability/coverability analysis
+### 3.1 Reachability/coverability analysis
 
 > Argue why your solution would (not) produce an infinite reachability graph.
 
@@ -111,7 +111,7 @@ The output is reasonable, you cant take priority because there is no car at the 
 
 The coverability graph gives a gigantic output so it is hard to deduce any patterns from it. I can hypothesize possible patterns, where the arrival of cars results in a `ω`.
 
-### Invariant analysis
+### 3.2 Invariant analysis
 
 > Generate the P-invariants (place-invariants) for the model and explain what they mean in terms of each system's dynamics.
 
@@ -175,9 +175,55 @@ We simply added a place in the `N_Entry_Roadsgment_Slack`. And as expected the i
 
 >         M(N_Entry_Roadsegment) + M(North.N_Entry_Roadsgment_Slack) = 2
 
-## TAPAAL query analysis
+## 4. TAPAAL query analysis
 
+### 4.1 Boundedness
 
+The whole petrinet is unbounded, this is because there are unbounded places such as the amount of clock ticks, the counter for how much cars we served, and the input and output queues.
+
+To analyze boundedness of the things which had to be bounded ( the center and the roadsegments ) we created the following queries which both satisfy.
+
+`(AG N_Entry_Roadsegment <= 1) and (AG E_Entry_Roadsegment <= 1) and (AG S_Entry_Roadsegment <= 1) and (AG W_Entry_Roadsegment <= 1) and (AG N_Exit_Roadsegment <= 1) and (AG E_Exit_Roadsegment <= 1) and (AG S_Exit_Roadsegment <= 1) and (AG W_Exit_Roadsegment <= 1)`
+
+`AG Center <= 1`
+
+This is expected, according to the requirements of the assignemnt. And also because we analyzed the P-invariants previously and these results align with that analyzation.
+
+### 4.2 Deadlock
+
+Deadlock is tested using this query.
+
+`!(EG deadlock)` 
+
+This property is satisfied, so there is no deadlock possible in our system.
+
+The reason is because the architecture is carefully designed so. There is no possible way to form any kind of "traffic" to even make deadlock possible.
+
+### 4.3 Liveness
+
+We determined the liveness of leaving the center via the east exit.
+
+`EF East.Enter_E_Exit_Roadsegment`
+
+This query was verified.
+
+To modify this we added an arrow from E_Exit_Roadsegment to Enter_E_Exit_Roadsegment. E_Exit_Roadsegment will only be filled by Enter_E_Exit_Roadsegment. Thus Enter_E_Exit_Roadsegment is in a livelock now. The above query now fails.
+
+### 4.4 Fairness
+
+My solution ensures fairness. As described in `1.3`. There is a priority token passed around. Each clock tick a certain direciton has priority. If the direction can't use this priority, we move on to the general phase. Where all the other directions can enter the center. This is chosen undeterministicly.
+
+### 4.5 Safety
+
+> Can two cars crash?
+
+No two cars can never crash. Each roadsegment and the center is bounded to 1 car max.
+
+You can prove this by looking at the p-invariants of the net which incorporate the roadsegments.
+
+> Provide a trace in which the ships do crash.
+
+As previously mentioned above, we can add a second token to any slack. This will make the roadsegment bounded to max 2 cars. We could then detect this event as a crash using arcs of weight 2.
 
 # Roundabout
 ## 1. Petri Net Model
