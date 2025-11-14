@@ -98,9 +98,15 @@ It would produce an infinite reachability graph, because:
 > Can you add/remove one/multiple place(s)/transition(s)/arc(s) such that the reachability graph becomes finite if it was infinite (or vice-versa)?
 > - Your new model does not have to conform to the requirements.
 
-The reachability graph is infinite, also hard to dig into the details to identify patterns.
+The reachability graph is infinite.
+To identify patterns we zoomed in on a certain section.
 
-So I created a variant petri net (`petri_nets/intersection_non_inf.tapn`) which doesn't result in an infite reachability graph.
+![](./images/intersection_reach.png)
+
+And a pattern that you see here is a basic clock cycle where no cars can enter the center, West direction had priority, etc... We clearly see our petri nets functionality in this part of the reachability graph.
+
+
+Because the reachability graph was infinite, I created a variant petri net (`petri_nets/intersection_non_inf.tapn`) which doesn't result in an infite reachability graph.
 I removed the cyclic clock and also removed the generation from a car.
 
 In `output/intersection_non_inf_R_graph.dot` you can see the graph output.
@@ -109,7 +115,19 @@ The output is reasonable, you cant take priority because there is no car at the 
 
 > Generate the coverability graph and discuss any patterns you identify.
 
-The coverability graph gives a gigantic output so it is hard to deduce any patterns from it. I can hypothesize possible patterns, where the arrival of cars results in a `ω`.
+![](./images/intersection_cov.png)
+
+Here is a part of the coverability graph.
+
+To bottom petri net state is very explainable.
+
+The first 1 is the center slack. So This is the correct state because we are in the state where we want to enter the center, meaning the slack of the center must be occupied.
+
+Then it says that E_Can_Go is infinite which is a bug in the coverability graph generator, because looking at the petri net this is not possible.
+
+The 4th last omega is W_Output, which is logical because its unbounded.
+
+The pattern we also see from the transitions is trivial coming from the petri nets architecture.
 
 ### 3.2 Invariant analysis
 
