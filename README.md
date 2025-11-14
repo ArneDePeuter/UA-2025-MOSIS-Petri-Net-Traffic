@@ -406,6 +406,12 @@ Here, for instance is a reachability graph for petri net that can simulate for 1
 And this with 2 ticks:
 ![roundabout_r_ticks2](images/roundabout/roundabout_R_ticks2_graph.png)
 
+Let's zoom in on a pattern ![pattern_reachability](images/roundabout/roundabout_reachability.png)
+
+We can see that there is a deterministic path of states until the car arrivals, where the tree branches off. That is because now there is a choice of whether cars arrive or not.
+
+This branching off pattern happens also when the car chooses to move in the roundabout, do nothing, or enter an exit because of nondeterminism.
+
 ### Generate the coverability graph and discuss any patterns you identify.
 Attempting to generate the coverability graph on the unbounded petri net (without components) `petri_nets/roundabout_unbounded.tapn` will lead to the algorithm terminating prematurely. This is presumably because it would keep either generating the coverability graph infinitely (which isn't supposed to happen) or the size of the Petri net simply extremely large that the graph itself also is.
 
