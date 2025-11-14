@@ -11,16 +11,16 @@
   </declaration>
   <constant name="MAX_CENTER_STEPS" value="2"/>
   <constant name="CARS_ARRIVAL_MAX" value="1"/>
-  <constant name="LAST_TICK" value="1"/>
+  <constant name="LAST_TICK" value="2"/>
   <net active="true" id="REPRESENTATIVE" type="P/T net">
-    <labels border="true" height="162" positionX="390" positionY="15" width="195">Here we check if the cars have moved further in the roundabout in the previous tick. If so, we transfer the counter (tracks how much steps the car did on the roundabout) to the next buffer in order to keep the counter with the car's position.</labels>
-    <labels border="true" height="95" positionX="0" positionY="870" width="210">We transfer the nonempty CENTER_CONTROL places to the corresponding buffer to increment the counter. </labels>
-    <labels border="true" height="55" positionX="45" positionY="990" width="150">Flush the buffer to the STORAGE place</labels>
-    <labels border="true" height="57" positionX="0" positionY="1065" width="240">Clear the exit segments, then CARS_SERVED gets incremented</labels>
-    <labels border="true" height="104" positionX="0" positionY="1335" width="225">Here we check for each exit if any cars actually chose to enter them during ENTER_EXIT phase. If so, then we force to dump the storage of the car that entered an exit</labels>
-    <labels border="true" height="108" positionX="1215" positionY="0" width="570">The counter (STORAGE) is there to block cars from looping around the roundabout. Additionally, in order to prevent reaching incorrect states of the system (e.g transferring the counter from one car to another) we use a buffer that we flush to corresponding storage. When a car moves one step in the roundabout, the storage transfers its tokens to the buffer of the next roundabout segment, then it gets flushed to the storage.</labels>
-    <labels border="true" height="70" positionX="1485" positionY="855" width="300">CENTER_CONTROL places prevent the cars from taking multiple steps within a single tick on the roundabout. </labels>
-    <labels border="true" height="99" positionX="1590" positionY="1380" width="220">Here we force the cars to proceed from input to the entry segment, as well as from the entry segment to the roundabout IF they're not blocked. </labels>
+    <labels border="true" height="164" positionX="390" positionY="15" width="197">Here we check if the cars have moved further in the roundabout in the previous tick. If so, we transfer the counter (tracks how much steps the car did on the roundabout) to the next buffer in order to keep the counter with the car's position.</labels>
+    <labels border="true" height="97" positionX="0" positionY="870" width="212">We transfer the nonempty CENTER_CONTROL places to the corresponding buffer to increment the counter. </labels>
+    <labels border="true" height="57" positionX="45" positionY="990" width="152">Flush the buffer to the STORAGE place</labels>
+    <labels border="true" height="59" positionX="0" positionY="1065" width="242">Clear the exit segments, then CARS_SERVED gets incremented</labels>
+    <labels border="true" height="106" positionX="0" positionY="1335" width="227">Here we check for each exit if any cars actually chose to enter them during ENTER_EXIT phase. If so, then we force to dump the storage of the car that entered an exit</labels>
+    <labels border="true" height="110" positionX="1215" positionY="0" width="572">The counter (STORAGE) is there to block cars from looping around the roundabout. Additionally, in order to prevent reaching incorrect states of the system (e.g transferring the counter from one car to another) we use a buffer that we flush to corresponding storage. When a car moves one step in the roundabout, the storage transfers its tokens to the buffer of the next roundabout segment, then it gets flushed to the storage.</labels>
+    <labels border="true" height="72" positionX="1485" positionY="855" width="302">CENTER_CONTROL places prevent the cars from taking multiple steps within a single tick on the roundabout. </labels>
+    <labels border="true" height="101" positionX="1590" positionY="1380" width="222">Here we force the cars to proceed from input to the entry segment, as well as from the entry segment to the roundabout IF they're not blocked. </labels>
     <place displayName="true" id="N_INPUT" initialMarking="0" invariant="&lt; inf" name="N_INPUT" nameOffsetX="0" nameOffsetY="0" positionX="930" positionY="240">
       <type>
         <text>dot</text>
@@ -8674,7 +8674,7 @@
       </exists-path>
     </formula>
   </query>
-  <query active="true" algorithmOption="CERTAIN_ZERO" approximationDenominator="0" capacity="20" colorFixpoint="false" coloredReduction="false" discreteInclusion="false" enableOverApproximation="false" enableUnderApproximation="false" extrapolationOption="null" gcd="false" hashTableSize="null" inclusionPlaces="*NONE*" name="END_TICK is L4-live" overApproximation="false" pTrie="false" partitioning="false" reduction="true" reductionOption="VerifyPN" searchOption="HEURISTIC" symmetricVars="false" symmetry="false" timeDarts="false" traceOption="NONE" type="CTL" useQueryReduction="true" useSiphonTrapAnalysis="false" useStubbornReduction="true" useTarOption="false" useTarjan="true">
+  <query active="true" algorithmOption="CERTAIN_ZERO" approximationDenominator="0" capacity="20" colorFixpoint="false" coloredReduction="false" discreteInclusion="false" enableOverApproximation="false" enableUnderApproximation="false" extrapolationOption="AUTOMATIC" gcd="false" hashTableSize="MB_16" inclusionPlaces="*NONE*" name="END_TICK is L4-live" overApproximation="false" pTrie="false" partitioning="false" reduction="true" reductionOption="VerifyPN" searchOption="HEURISTIC" symmetricVars="false" symmetry="false" timeDarts="false" traceOption="NONE" type="CTL" useQueryReduction="true" useSiphonTrapAnalysis="false" useStubbornReduction="true" useTarOption="false" useTarjan="true">
     <formula>
       <all-paths>
         <globally>
@@ -8689,7 +8689,7 @@
       </all-paths>
     </formula>
   </query>
-  <query active="true" algorithmOption="CERTAIN_ZERO" approximationDenominator="0" capacity="14" colorFixpoint="false" coloredReduction="false" discreteInclusion="false" enableOverApproximation="false" enableUnderApproximation="false" extrapolationOption="null" gcd="false" hashTableSize="null" inclusionPlaces="*NONE*" name="TO_NW is not L0-live" overApproximation="false" pTrie="false" partitioning="false" reduction="true" reductionOption="VerifyPN" searchOption="HEURISTIC" symmetricVars="false" symmetry="false" timeDarts="false" traceOption="NONE" type="CTL" useQueryReduction="true" useSiphonTrapAnalysis="false" useStubbornReduction="true" useTarOption="false" useTarjan="true">
+  <query active="true" algorithmOption="CERTAIN_ZERO" approximationDenominator="0" capacity="14" colorFixpoint="false" coloredReduction="false" discreteInclusion="false" enableOverApproximation="false" enableUnderApproximation="false" extrapolationOption="AUTOMATIC" gcd="false" hashTableSize="MB_16" inclusionPlaces="*NONE*" name="TO_NW is not L0-live" overApproximation="false" pTrie="false" partitioning="false" reduction="true" reductionOption="VerifyPN" searchOption="HEURISTIC" symmetricVars="false" symmetry="false" timeDarts="false" traceOption="NONE" type="CTL" useQueryReduction="true" useSiphonTrapAnalysis="false" useStubbornReduction="true" useTarOption="false" useTarjan="true">
     <formula>
       <exists-path>
         <finally>
