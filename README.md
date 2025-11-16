@@ -16,6 +16,7 @@ For each direction we created the following component:
 
 ### 1.2 Clock
 After this we implemented the clock:
+
 ![](./images/intersection_clk1.png)
 ![](./images/intersection_clk2.png)
 ![](./images/intersection_clk3.png)
@@ -24,9 +25,11 @@ After this we implemented the clock:
 ### 1.3 Fairness/Priority/Alternation
 
 For each direction we created the following component:
+
 ![](./images/intersection_fair1.png)
 
 And this is the GeneralPrio component:
+
 ![](./images/intersection_fair2.png)
 
 ## 2. Simulation trace
@@ -36,21 +39,27 @@ And this is the GeneralPrio component:
 > *2 cars arrives from each direction in the first tick. No other cars arrive during the simulation.*
 
 This is the start state, all inputs are empty.
+
 ![](./images/sit1/0.png)
 
 This is at the after the first tick. From each direction 2 cars arrived.
-![](./images/sit1/sit1_1.png)
+
+![](./images/sit1/1.png)
 
 After the second tick all cars advanced into the entry roadsegments.
-![](./images/sit1/sit1_2.png)
+
+![](./images/sit1/2.png)
 
 Then a car from the south entered the center, this was because South had priority. The south Entry was also reoccupied by the next car waiting at the S_input queue.
+
 ![](./images/sit1/3.png)
 
-The car in the center exited trough the N_Exit. This was undeterministic, since it firstly came from the south it had 3 choices N, E and W. In this same tick West took the center because it had priority. And the W entry was reoccupied because there was a car waiting in the W_input queue.
+The car in the center exited through the N_Exit. This was undeterministic, since it firstly came from the south it had 3 choices N, E and W. In this same tick West took the center because it had priority. And the W entry was reoccupied because there was a car waiting in the W_input queue.
+
 ![](./images/sit1/4.png)
 
-This process is now constantly repeated untill all the cars are at the output. And as expected we have served 8 cars. Again the amount of cars at each output is undeterministic.
+This process is now constantly repeated until all the cars are at the output. And as expected we have served 8 cars. Again the amount of cars at each output is undeterministic.
+
 ![](./images/sit1/final.png)
 
 The simulation is free of deadlock and livelock, it always completes.
@@ -61,24 +70,30 @@ The simulation is free of deadlock and livelock, it always completes.
 
 
 This is the start state, all inputs are empty.
+
 ![](./images/sit2/0.png)
 
 At the first tick a car arrives at the north input
+
 ![](./images/sit2/1.png)
 
-At the second tick a car arrives at the east input and the car who was at the north input advanced into the entry road segement.
+At the second tick a car arrives at the east input and the car who was at the north input advanced into the entry road segment.
+
 ![](./images/sit2/2.png)
 
-Then the car from the north input took the center, because south had priority but there is no car at the south entry segement so north took it, because it was the only car at an entry segement.
+Then the car from the north input took the center, because south had priority but there is no car at the south entry segment so north took it, because it was the only car at an entry segment.
 Also a car arrived at the south input.
+
 ![](./images/sit2/3.png)
 
-The car which first came from the north took the w exit roadsegment. He couldve chose any of E, S and W.
+The car which first came from the north took the w exit roadsegment. He could've chose any of E, S and W.
 East took the center because it was the only direction which had an occupied entry segment.
 A car also arrives at the w input.
+
 ![](./images/sit2/4.png)
 
-This repeats untill 8 cars were totally served. And then we finally are at this state.
+This repeats until 8 cars were totally served. And then we finally are at this state.
+
 ![](./images/sit2/final.png)
 
 The simulation is free of deadlock and livelock, it always completes.
@@ -106,12 +121,12 @@ To identify patterns we zoomed in on a certain section.
 And a pattern that you see here is a basic clock cycle where no cars can enter the center, West direction had priority, etc... We clearly see our petri nets functionality in this part of the reachability graph.
 
 
-Because the reachability graph was infinite, I created a variant petri net (`petri_nets/intersection_non_inf.tapn`) which doesn't result in an infite reachability graph.
+Because the reachability graph was infinite, we created a variant petri net (`petri_nets/intersection_non_inf.tapn`) which doesn't result in an infite reachability graph.
 I removed the cyclic clock and also removed the generation from a car.
 
 In `output/intersection_non_inf_R_graph.dot` you can see the graph output.
 
-The output is reasonable, you cant take priority because there is no car at the entry. You cant take the general, this can be traversed in many paths. Etc... So this reachability graph makes sense and is finite. For many different situations you can place some marks for the initial condition and do tha analysis again. This way you can analyze finite reachability graphs for certain start conditions.
+The output is reasonable, you can't take priority because there is no car at the entry. You can't take the general, this can be traversed in many paths. Etc... So this reachability graph makes sense and is finite. For many different situations you can place some marks for the initial condition and do tha analysis again. This way you can analyze finite reachability graphs for certain start conditions.
 
 > Generate the coverability graph and discuss any patterns you identify.
 
@@ -119,15 +134,7 @@ The output is reasonable, you cant take priority because there is no car at the 
 
 Here is a part of the coverability graph.
 
-To bottom petri net state is very explainable.
-
-The first 1 is the center slack. So This is the correct state because we are in the state where we want to enter the center, meaning the slack of the center must be occupied.
-
-Then it says that E_Can_Go is infinite which is a bug in the coverability graph generator, because looking at the petri net this is not possible.
-
-The 4th last omega is W_Output, which is logical because its unbounded.
-
-The pattern we also see from the transitions is trivial coming from the petri nets architecture.
+The pattern we see here is where S has priority but cannot take the center, but also no other direction can't take the center.
 
 ### 3.2 Invariant analysis
 
@@ -166,20 +173,20 @@ M(S_Exit_Roadsegment) + M(South.S_Exit_Roadsegment_Slack) = 1
 
 M(Center) + M(Center_Slack) = 1
 ```
-All the above invariants are here because of the slack. The slack is there for boundedness. It is obvious that they must some to 1, other wise this wouldnt imply boundedness.
+All the above invariants are here because of the slack. The slack is there for boundedness. It is obvious that they must sum to 1, other wise this wouldnt imply boundedness.
 
 ---
 ```
 M(E_Prio) + M(N_Prio) + M(S_Prio) + M(W_Prio) = 1
 ```
-This implies that there is always only 1 priority equal to 1 at any time, which is what we want with a pass around priority token.
+This implies that there is always only 1 priority equal to 1 at any time, which is what we want with a pass-around priority token.
 
 ---
 ```
 M(Center) + M(Center_Slack) + M(E_Exit_Roadsegment) + M(East.E_Exit_Roadsegment_Slack) = 2
 M(Clock.PHASE_end) + M(EPriority.E_Prio_Path) + M(General) + M(NPriority.N_Prio_Path) + M(PHASE_Cars_arriving) + M(PHASE_Clear_Center) + M(PHASE_Clear_Exit_Roadsegments) + M(PHASE_ENTER_ENTRIES) + M(PHASE_Enter_Center) + M(PHASE_Enter_E_Entry_Roadsegment) + M(PHASE_Enter_N_Entry_Roadsegment) + M(PHASE_Enter_S_Entry_Roadsegment) + M(PHASE_Enter_W_Entry_Roadsegment) + M(PHASE_Reset_Came_From) + M(SPriority.S_Prio_Path) + M(WPriority.W_Prio_Path) = 1
 ```
-These inviariants are not explainable.
+These invariants are not explainable.
 
 > Which invariants did you expect? Which ones are surprising? Why?
 
@@ -205,7 +212,7 @@ To analyze boundedness of the things which had to be bounded ( the center and th
 
 `AG Center <= 1`
 
-This is expected, according to the requirements of the assignemnt. And also because we analyzed the P-invariants previously and these results align with that analyzation.
+This is expected, according to the requirements of the assignment. And also because we analyzed the P-invariants previously and these results align with that analyzation.
 
 ### 4.2 Deadlock
 
@@ -229,7 +236,7 @@ To modify this we added an arrow from E_Exit_Roadsegment to Enter_E_Exit_Roadseg
 
 ### 4.4 Fairness
 
-My solution ensures fairness. As described in `1.3`. There is a priority token passed around. Each clock tick a certain direciton has priority. If the direction can't use this priority, we move on to the general phase. Where all the other directions can enter the center. This is chosen undeterministicly.
+My solution ensures fairness. As described in `1.3`. There is a priority token passed around. Each clock tick a certain direciton has priority. If the direction can't use this priority, we move on to the general phase. Where all the other directions can enter the center. This is chosen undeterministicly. The clock is also such implemented that each car can move forward once each clock tick, and also that one car doesnt block another car. We first clear roadsegments and then we fill them up.
 
 ### 4.5 Safety
 
